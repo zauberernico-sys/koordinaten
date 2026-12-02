@@ -2583,7 +2583,7 @@ function play(o){/* o:{seed,lv,me,team,mix,onProg(k),onDone(res),top,count} */
     return `<div class="top"><div class="me">${esc(o.me||"Allein üben")}</div><div class="pips">${p}</div><div class="streak" id="stk">${streak>=2?"🔥 "+streak:""}</div><div class="clock" id="clk">${fmtT(el())}</div>${o.top||""}</div>`}
   function answerOf(tk){return tk.t=="set"?fmtAny(tk,tk.la,tk.lo):tk.opts[tk.ans]}
   function qOf(tk){return tk.t=="set"?"Punkt setzen: "+fmtAny(tk,tk.la,tk.lo):tk.t=="where"?"Wo liegt "+fC(tk.la,tk.lo)+"?":tk.t=="fix"?"Fehler in "+tk.ex:"Gelber Punkt ablesen"}
-  function show(){tries=0;const tk=T[i];if(DBQ)window.__tk=tk;let body="";const btns=()=>`<div class="opts" id="opts">${tk.opts.map((x,j)=>`<button data-j="${j}">${dz(x)}</button>`).join("")}</div>`;
+  function show(){tries=0;const tk=T[i];if(DBQ||location.hostname=="localhost")window.__tk=tk;let body="";const btns=()=>`<div class="opts" id="opts">${tk.opts.map((x,j)=>`<button data-j="${j}">${dz(x)}</button>`).join("")}</div>`;
     if(tk.t=="fix"){body=`<div class="prompt"><div class="q">Was ist falsch an dieser Koordinate?</div></div><!--FB--><div class="fix"><div class="expr">${dz(tk.ex)}</div>${btns()}</div>`}
     else{const map=tk.map=="ch"?chSVG():worldSVG(tk);
       const pr=tk.t=="set"?`<div class="q">${matchMedia("(pointer:coarse)").matches?"Tippe":"Klicke"} den Punkt auf der Karte an</div><div class="c"><em>${dz(fmtAny(tk,tk.la,tk.lo))}</em></div>`:tk.t=="read"?`<div class="q">Welche Koordinate hat der <b style="color:var(--gold)">gelbe Punkt</b>?</div>`:`<div class="q">Wo liegt dieser Punkt?</div><div class="c"><em>${dz(fC(tk.la,tk.lo))}</em></div>`;
