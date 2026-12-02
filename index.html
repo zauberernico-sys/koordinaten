@@ -2593,18 +2593,18 @@ function state(list){let host=null;for(const o of list)if(o.h==1&&o.r==null){hos
   const atk=attacks(L,starts);return{host,joins,jid,start,starts,ends,prog,res,over,atk}}
 /* ---------- Störaktionen ---------- */
 const FX={1:{n:"Alles dreht sich",i:"🌀"},2:{n:"Südhalbkugel-Modus",i:"🙃"},3:{n:"UFO-Entführung",i:"🛸"},4:{n:"Meteoriten-Einschlag",i:"☄️"},5:{n:"Sturmwolken",i:"⛈️"},6:{n:"Funkstörung",i:"📡"},7:{n:"Mondfinsternis",i:"🌑"},8:{n:"Pinguin-Parade",i:"🐧"},9:{n:"Polarlicht",i:"🌌"},10:{n:"Schwerelos",i:"🪐"},20:{n:"Weltraumpirat",i:"🏴‍☠️"}};
-const FXT=[1,2,3,4,5,6,7,8,9,10],GAP=30000,PROT=60000;
+const FXT=[1,2,3,4,5,6,7,8,9,10],GAP=30000,PROT=15000;
 function attacks(L,starts){let lastAll=-1e15;const lastOn={},per={},acc=[],blk=[];
   for(const o of L){if(o.q===1&&typeof o.o=="string"&&Number.isInteger(o.r)){blk.push(o);continue}
     if(!(Number.isInteger(o.a)&&FX[o.a]&&typeof o.o=="string"&&Number.isInteger(o.r)&&starts[o.r]&&starts[o.r].u))continue;
     const s=starts[o.r];if(o.t<s.T1-1000||o.t>s.E)continue;const tg=cleanN(o.o);if(!okN(tg))continue;
     const w=typeof o.w=="string"?o.w:"",boss=w===""||w==="*";if(!boss&&!okN(w))continue;if(w===tg)continue;
-    if(!boss&&o.t-lastAll<GAP)continue;if(lastOn[tg]!=null&&o.t-lastOn[tg]<PROT)continue;const key=o.r+"|"+tg;if(!boss&&(per[key]||0)>=1)continue;
+    if(!boss&&o.t-lastAll<GAP)continue;if(lastOn[tg]!=null&&o.t-lastOn[tg]<PROT)continue;const key=o.r+"|"+tg;if(!boss&&(per[key]||0)>=2)continue;
     lastAll=o.t;lastOn[tg]=o.t;per[key]=(per[key]||0)+1;acc.push({id:o.id,a:o.a,o:tg,w,t:o.t,r:o.r,b:false})}
   for(const q of blk){const tg=cleanN(q.o);const a=acc.filter(x=>x.o===tg&&x.r===q.r&&x.t<=q.t+500&&q.t-x.t<20000).pop();if(a)a.b=true}
   return acc}
 function attackFree(st,r,tg){const t=now();const acc=st.atk.filter(a=>a.r===r);const last=acc.length?acc[acc.length-1].t:-1e15;const on=acc.filter(a=>a.o===tg);
-  return{gap:Math.max(0,GAP-(t-last)),prot:on.length?Math.max(0,PROT-(t-on[on.length-1].t)):0,hit:on.some(a=>a.w!==""&&a.w!=="*")}}
+  return{gap:Math.max(0,GAP-(t-last)),prot:on.length?Math.max(0,PROT-(t-on[on.length-1].t)):0,hit:on.filter(a=>a.w!==""&&a.w!=="*").length>=2}}
 const fromLabel=w=>w===""?"Herr Andreani":w==="*"?"Zufall":w;
 function totals(st,upto,manual){const t={};st.joins.forEach(n=>t[n]=0);for(const r in st.res){if(upto!=null&&+r>upto)continue;for(const n in st.res[r])t[n]=(t[n]||0)+st.res[r][n].p}
   if(manual)for(const m of manual)if(upto==null||m.r<=upto)t[m.n]=(t[m.n]||0)+m.p;
