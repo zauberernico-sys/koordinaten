@@ -125,8 +125,8 @@ svg .cname{fill:#CFE3D8;font-family:"Atkinson Hyperlegible",Arial,sans-serif;fon
 .dwheel,.dclock{display:flex;align-items:center;gap:8px}.wcol{display:flex;flex-direction:column;align-items:center;gap:4px}.wcol button{min-width:60px;min-height:46px;font-size:20px;padding:0}.wcol b{font:700 clamp(44px,7vw,64px) var(--fd);color:var(--gold);min-width:52px;text-align:center;background:#0A1628;border:2px solid var(--gold);border-radius:10px}.dcom,.dcol{font:700 48px var(--fd)}.dunit{font:700 26px var(--fd);margin-left:6px}
 .dbar{width:min(520px,100%);display:flex;flex-direction:column;align-items:center;gap:8px}.dbar svg{width:100%;touch-action:none;cursor:ns-resize}.dgl{stroke:#24406A;stroke-width:1}.dtx{fill:var(--mut);font:600 12px var(--fb)}.dbk{fill:#5BD6FF}.dbm{fill:#FFB627}.dbph{fill:none;stroke:#FFB627;stroke-width:2;stroke-dasharray:6 5}.dbarrow{font-size:26px;fill:#FFB627}
 .dearth{width:min(520px,100%);display:flex;flex-direction:column;align-items:center;gap:8px}.dearth svg{width:100%}.dsun{fill:#FFB627}.dray{stroke:#FFB627;stroke-width:3;stroke-dasharray:6 5}.dday{fill:#5BD6FF}.dnight{fill:#13243F;stroke:#5BD6FF;stroke-width:2}.dbasel{fill:#FF5A4E;stroke:#fff;stroke-width:2}.dbl{fill:var(--ink);font-size:14px;font-weight:700}.dpole{fill:var(--ink)}
-.dwind{position:relative;width:min(300px,80vw,40vh);aspect-ratio:1}.dwind svg{width:100%;height:100%}.drose{fill:#13243F;stroke:#FFB627;stroke-width:2}.drose2{stroke:#FFB627;stroke-width:2}.wslot{background:#0A1628;border:2px dashed #FFB627;color:#FFB627;box-shadow:none;position:absolute;transform:translate(-50%,-50%);min-width:54px;min-height:46px;font:700 20px var(--fd);padding:2px 6px}.wslot.ok{background:#16442C;border-color:var(--ok);color:var(--ok);opacity:1}
-.dq-mapc .stage{width:100%}.dq-mapc .mapbox{overflow-x:auto!important}.dq-mapc .mapbox svg{width:100%;height:auto;max-height:calc(100vh - 300px)}@media (max-width:760px){.dq-mapc .mapbox svg{width:auto!important;height:min(52vh,430px)!important;max-height:none}}
+.dq-wind .dchips button{min-width:58px;min-height:46px;padding:4px 8px}.dwind{position:relative;width:min(300px,80vw,33vh);aspect-ratio:1}.dwind svg{width:100%;height:100%}.drose{fill:#13243F;stroke:#FFB627;stroke-width:2}.drose2{stroke:#FFB627;stroke-width:2}.wslot{background:#0A1628;border:2px dashed #FFB627;color:#FFB627;box-shadow:none;position:absolute;transform:translate(-50%,-50%);min-width:54px;min-height:46px;font:700 20px var(--fd);padding:2px 6px}.wslot.ok{background:#16442C;border-color:var(--ok);color:var(--ok);opacity:1}
+.dq-mapc .stage{width:100%}.dq .reveal{fill:#3DDC8440!important;stroke:#3DDC84!important;stroke-width:1.8!important;opacity:1!important}.dearth .reveal{stroke-width:4!important}.dq-mapc .mapbox{overflow-x:auto!important}.dq-mapc .mapbox svg{width:100%;height:auto;max-height:calc(100vh - 300px)}@media (max-width:760px){.dq-mapc .mapbox svg{width:auto!important;height:min(52vh,430px)!important;max-height:none}}
 .podium{display:flex;align-items:flex-end;justify-content:center;gap:1.5vw;height:38vh;margin-top:1vh}
 .pod{width:min(22vw,280px);display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
 .pod .nm{font:700 clamp(22px,3.6vh,42px) var(--fd);text-align:center;opacity:0;animation:drop .6s forwards}
@@ -2670,10 +2670,10 @@ const FRAGEN=[
 {t:"pair",m:"m01",s:5,q:"Verbinde Begriff und Erklärung.",p:[["Stern","leuchtet selbst"],["Planet","umkreist einen Stern"],["Trabant","umkreist einen Planeten"]]},
 {t:"pair",m:"m01",s:4,q:"Verbinde Begriff und Erklärung.",p:[["Galaxie","riesige Gruppe von Sternen"],["Universum","alles, was es gibt"],["Kernfusion","darum leuchtet ein Stern"]]},
 {t:"pair",m:"m01",s:5,q:"Verbinde Begriff und Erklärung.",p:[["Asteroid","Brocken aus Gestein und Metall"],["Zwergplanet","zum Beispiel Pluto"],["Trabant","anderes Wort für Mond"]]},
-{t:"err",m:"m01",s:4,w:"Die Sonne ist ein Planet .",bad:"Planet",fix:"Stern"},
-{t:"err",m:"m01",s:5,w:"Der Mond ist ein Stern .",bad:"Stern",fix:"Trabant"},
+{t:"err",m:"m01",s:4,w:"Die Sonne ist ein Planet .",bad:"Planet",fix:"Stern",alt:["Sonne"]},
+{t:"err",m:"m01",s:5,w:"Der Mond ist ein Stern .",bad:"Stern",fix:"Trabant",alt:["Mond"]},
 {t:"err",m:"m01",s:4,w:"Unsere Galaxie heisst Andromeda .",bad:"Andromeda",fix:"Milchstrasse"},
-{t:"err",m:"m01",s:5,w:"Die Erde hat zwei Monde .",bad:"zwei",fix:"einen"},
+{t:"err",m:"m01",s:5,w:"Die Erde hat zwei Monde .",bad:"zwei",fix:"einen",alt:["Erde"]},
 {t:"mc",m:"m01",s:5,q:"Welcher Planet hat am meisten Monde?",o:["Saturn","Jupiter","Erde","Mars"],a:0},
 {t:"mc",m:"m01",s:5,q:"Welcher Planet ist der grösste?",o:["Jupiter","Saturn","Neptun","Erde"],a:0},
 {t:"mc",m:"m01",s:5,q:"Welcher Planet liegt der Sonne am nächsten?",o:["Merkur","Venus","Mars","Erde"],a:0},
@@ -2686,7 +2686,7 @@ const FRAGEN=[
 {t:"pair",m:"m02",s:9,q:"Verbinde.",p:[["Meteoroid","Brocken im All"],["Meteor","Leuchtspur, Sternschnuppe"],["Meteorit","Rest am Boden"]]},
 {t:"pair",m:"m02",s:8,q:"Verbinde Begriff und Erklärung.",p:[["Atmosphäre","Lufthülle der Erde"],["Ozonschicht","hält UV-Strahlen ab"],["Reibung","dabei entsteht Wärme"]]},
 {t:"err",m:"m02",s:8,w:"Die Erde ist zu über 70 % von Eis bedeckt .",bad:"Eis",fix:"Wasser"},
-{t:"err",m:"m02",s:9,w:"Der Mond hat eine dicke Atmosphäre .",bad:"dicke",fix:"praktisch keine"},
+{t:"err",m:"m02",s:9,w:"Der Mond hat eine dicke Atmosphäre .",bad:"dicke",fix:"praktisch keine",alt:["Mond"]},
 {t:"err",m:"m02",s:8,w:"Die Ozonschicht hält die Wolken ab .",bad:"Wolken",fix:"UV-Strahlen"},
 {t:"mc",m:"m02",s:9,q:"Was ist eine Sternschnuppe?",o:["ein Meteor, eine Leuchtspur","ein Stern, der herunterfällt","ein Komet mit Schweif","ein Planet in der Nacht"],a:0},
 {t:"mc",m:"m02",s:9,q:"Warum hat die Erde fast keine Krater?",o:["Die Brocken verglühen in der Atmosphäre","Die Erde ist zu klein","Es fallen nie Brocken auf die Erde","Die Krater sind alle unter Wasser"],a:0},
@@ -2703,8 +2703,8 @@ const FRAGEN=[
 {t:"ord",m:"m03",s:12,q:"Tippe die Ozeane nach Grösse an, vom grössten zum kleinsten.",items:["Pazifischer Ozean","Atlantischer Ozean","Indischer Ozean"],n:3},
 {t:"pair",m:"m03",s:13,q:"Verbinde mit dem Kontinent.",p:[["Himalaya","Asien"],["Anden","Südamerika"],["Nil","Afrika"]]},
 {t:"pair",m:"m03",s:13,q:"Verbinde.",p:[["Baikalsee","der tiefste See"],["Kaspisches Meer","der flächengrösste See"],["Totes Meer","einer der salzigsten Seen"]]},
-{t:"err",m:"m03",s:11,w:"Europa ist der kleinste Kontinent .",bad:"Europa",fix:"Australien"},
-{t:"err",m:"m03",s:11,w:"Unter dem Eis der Arktis liegt Land .",bad:"Land",fix:"Meer"},
+{t:"err",m:"m03",s:11,w:"Europa ist der kleinste Kontinent .",bad:"Europa",fix:"Australien",alt:["kleinste"]},
+{t:"err",m:"m03",s:11,w:"Unter dem Eis der Arktis liegt Land .",bad:"Land",fix:"Meer",alt:["Arktis"]},
 {t:"err",m:"m03",s:11,w:"Europa und Afrika bilden zusammen Eurasien .",bad:"Afrika",fix:"Asien"},
 {t:"mc",m:"m03",s:12,q:"Warum zählt Antarktika als Kontinent, die Arktis aber nicht?",o:["Unter dem Eis von Antarktika liegt Land","Antarktika ist kälter","In der Arktis wohnt niemand","Die Arktis ist kleiner"],a:0},
 {t:"mc",m:"m03",s:11,q:"Wofür stehen die fünf olympischen Ringe?",o:["für fünf bewohnte Kontinente","für fünf Ozeane","für fünf Planeten","für fünf Gebirge"],a:0},
@@ -2714,7 +2714,7 @@ const FRAGEN=[
 {t:"mc",m:"m04",s:16,q:"Wie kommt die Klasse zur Schule? Welches Diagramm zeigt die Anteile am besten?",o:["Kreisdiagramm","Kurvendiagramm","Tabelle","Windrose"],a:0},
 {t:"mc",m:"m04",s:17,q:"Die Ozeane sind zusammen 360 Mio. km². Wie viel Grad im Kreisdiagramm ist der Pazifik (180 Mio. km²)?",o:["180°","90°","360°","120°"],a:0},
 {t:"err",m:"m04",s:15,w:"Bei einem Säulendiagramm sind die Säulen unterschiedlich breit .",bad:"unterschiedlich",fix:"gleich"},
-{t:"err",m:"m04",s:15,w:"Ein Kurvendiagramm zeigt Anteile an einem Ganzen .",bad:"Kurvendiagramm",fix:"Kreisdiagramm"},
+{t:"err",m:"m04",s:15,w:"Ein Kurvendiagramm zeigt Anteile an einem Ganzen .",bad:"Kurvendiagramm",fix:"Kreisdiagramm",alt:["Anteile"]},
 {t:"bar",m:"m04",s:17,q:"Zieh die Säule für Juli (19 °C) auf die richtige Höhe.",lab:["Jan.","April","Juli","Okt."],val:[1,9,19,10],miss:2,max:20,step:1,unit:"°C",tol:1},
 {t:"bar",m:"m04",s:16,q:"Zieh die Säule von Nordamerika auf die richtige Höhe.",lab:["Asien","Afrika","Nordamerika","Südamerika"],val:[44,30,24,18],miss:2,max:50,step:2,unit:"Mio. km²",tol:2},
 {t:"pair",m:"m04",s:15,q:"Regeln für ein Säulendiagramm: Verbinde.",p:[["Achsen","beschriftet, mit Einheit"],["Skala","gleiche Abstände"],["Säulen","alle gleich breit"]]},
@@ -2722,8 +2722,8 @@ const FRAGEN=[
 {t:"wind",m:"m05",s:18,q:"Bau die Windrose: Tippe zuerst eine Richtung, dann ihren Platz.",full:false},
 {t:"wind",m:"m05",s:18,q:"Bau die ganze Windrose mit allen 8 Richtungen.",full:true},
 {t:"mc",m:"m05",s:18,q:"Deutschland liegt ausserhalb der Schweiz. Welcher Satz ist richtig?",o:["Deutschland liegt nördlich der Schweiz.","Deutschland liegt im Norden der Schweiz.","Deutschland liegt südlich der Schweiz.","Deutschland liegt im Süden der Schweiz."],a:0},
-{t:"err",m:"m05",s:19,w:"Österreich liegt westlich der Schweiz .",bad:"westlich",fix:"östlich"},
-{t:"err",m:"m05",s:19,w:"Der Bodensee liegt im Südwesten der Schweiz .",bad:"Südwesten",fix:"Nordosten"},
+{t:"err",m:"m05",s:19,w:"Österreich liegt westlich der Schweiz .",bad:"westlich",fix:"östlich",alt:["Österreich"]},
+{t:"err",m:"m05",s:19,w:"Der Bodensee liegt im Südwesten der Schweiz .",bad:"Südwesten",fix:"Nordosten",alt:["Bodensee"]},
 {t:"mc",m:"m05",s:19,q:"Wo liegt Graubünden?",o:["im Südosten der Schweiz","im Nordwesten der Schweiz","östlich der Schweiz","im Westen der Schweiz"],a:0},
 {t:"mc",m:"m05",s:21,q:"Wo liegt Basel im Vergleich zu Zürich?",o:["westlich (nordwestlich)","östlich","südlich","südöstlich"],a:0},
 {t:"mc",m:"m05",s:18,q:"Wie heisst der Merksatz für die Himmelsrichtungen?",o:["Nie Ohne Seife Waschen","Mein Vater erklärt mir …","Ohne Netz Segeln Wir","Nur Ost Sieht Weit"],a:0},
@@ -2731,7 +2731,7 @@ const FRAGEN=[
 /* ---------- M06–07 Gradnetz (S. 22–27) – dazu kommen die Koordinaten-Aufgaben aus dem Spiel ---------- */
 {t:"pair",m:"m06",s:23,q:"Breite oder Länge?",p:[["Breitengrade","parallel zum Äquator"],["Längengrade","von Pol zu Pol"],["Äquator","längster Breitengrad"]]},
 {t:"err",m:"m06",s:22,w:"Der Nullmeridian verläuft durch Paris .",bad:"Paris",fix:"Greenwich (London)"},
-{t:"err",m:"m06",s:23,w:"Man nennt zuerst die Länge , dann die Breite .",bad:"Länge",fix:"Breite"},
+{t:"err",m:"m06",s:23,w:"Man nennt zuerst die Länge , dann die Breite .",bad:"Länge",fix:"Breite",alt:["Breite"]},
 {t:"err",m:"m06",s:23,w:"Ein Grad hat 100 Minuten .",bad:"100",fix:"60"},
 {t:"mc",m:"m06",s:23,q:"Wo ist der Abstand zwischen zwei Längengraden am grössten?",o:["am Äquator","an den Polen","in der Schweiz","überall gleich"],a:0},
 {t:"mc",m:"m06",s:26,q:"Welche Stadt liegt bei 30° N; 31° O?",o:["Kairo","Moskau","Tokio","Rio de Janeiro"],a:0},
@@ -2754,15 +2754,15 @@ const FRAGEN=[
 /* ---------- M10 Beleuchtung (S. 32–35) ---------- */
 {t:"pair",m:"m10",s:33,q:"Verbinde Zone und Merkmal.",p:[["Tropen","ganzes Jahr heiss"],["gemässigte Zone","vier Jahreszeiten"],["Polarzone","Polartag und Polarnacht"]]},
 {t:"pair",m:"m10",s:33,q:"Verbinde Linie und Breite.",p:[["Äquator","0°"],["Wendekreis","23.5°"],["Polarkreis","66.5°"]]},
-{t:"err",m:"m10",s:32,w:"Je flacher die Sonnenstrahlen einfallen , desto wärmer wird es .",bad:"flacher",fix:"steiler"},
-{t:"err",m:"m10",s:33,w:"Die Schweiz liegt in den Tropen .",bad:"Tropen",fix:"gemässigten Zone"},
+{t:"err",m:"m10",s:32,w:"Je flacher die Sonnenstrahlen einfallen , desto wärmer wird es .",bad:"flacher",fix:"steiler",alt:["wärmer"]},
+{t:"err",m:"m10",s:33,w:"Die Schweiz liegt in den Tropen .",bad:"Tropen",fix:"gemässigten Zone",alt:["Schweiz"]},
 {t:"mc",m:"m10",s:33,q:"Wo steht die Sonne nie im Zenit?",o:["nördlich von 23.5° N","am Äquator","in den Tropen","zwischen den Wendekreisen"],a:0},
 {t:"mc",m:"m10",s:33,q:"Was ist der Polartag?",o:["Die Sonne geht 24 Stunden nicht unter","Die Sonne geht 24 Stunden nicht auf","Es ist am Pol besonders warm","Ein Feiertag am Nordpol"],a:0},
 {t:"est",m:"m10",s:33,q:"Auf welcher Breite liegt der Polarkreis?",v:66.5,min:0,max:90,step:0.5,unit:"°",tol:2},
 {t:"est",m:"m10",s:33,q:"Auf welcher Breite liegt der Wendekreis?",v:23.5,min:0,max:90,step:0.5,unit:"°",tol:2},
 /* ---------- M11–12 Jahreszeiten (S. 36–39) ---------- */
 {t:"mc",m:"m11",s:37,q:"Warum ist es bei uns im Sommer warm?",o:["Wegen der schiefen Erdachse: Die Sonne steht höher.","Weil die Erde näher bei der Sonne ist.","Weil die Sonne im Sommer stärker leuchtet.","Weil sich die Erde im Sommer schneller dreht."],a:0},
-{t:"err",m:"m11",s:38,w:"Am 21. Juni ist in Sydney Sommer .",bad:"Sommer",fix:"Winter"},
+{t:"err",m:"m11",s:38,w:"Am 21. Juni ist in Sydney Sommer .",bad:"Sommer",fix:"Winter",alt:["Juni","Sydney"]},
 {t:"pair",m:"m11",s:39,q:"Wo steht die Sonne im Zenit?",p:[["21. Juni","nördlicher Wendekreis"],["21. Dezember","südlicher Wendekreis"],["21. März","Äquator"]]},
 {t:"mc",m:"m11",s:36,q:"Um wie viel Grad ist die Erdachse geneigt?",o:["23.5°","66.5°","90°","45°"],a:0},
 {t:"mc",m:"m11",s:39,q:"Was wäre, wenn die Erdachse senkrecht stünde?",o:["Es gäbe keine Jahreszeiten","Es wäre immer Winter","Es gäbe keine Nacht","Die Tage wären 48 Stunden lang"],a:0},
@@ -2774,7 +2774,7 @@ const FRAGEN=[
 {t:"clock",m:"m12",s:44,q:"In Zürich ist es 15:00. Stell die Uhr auf die Zeit in Mumbai (4½ Stunden östlich).",a:"19:30"},
 {t:"clock",m:"m12",s:44,q:"In Zürich ist es 19:00. Stell die Uhr auf die Zeit in Moskau (2 Stunden östlich).",a:"21:00"},
 {t:"clock",m:"m12",s:43,q:"In Zürich ist es 10:00. Stell die Uhr auf die Zeit in London (1 Stunde westlich).",a:"09:00"},
-{t:"err",m:"m12",s:40,w:"Nach Osten wird es früher .",bad:"früher",fix:"später"},
+{t:"err",m:"m12",s:40,w:"Nach Osten wird es früher .",bad:"früher",fix:"später",alt:["Osten"]},
 {t:"err",m:"m12",s:41,w:"Die Datumsgrenze verläuft durch den Atlantik .",bad:"Atlantik",fix:"Pazifik"},
 {t:"mc",m:"m12",s:43,q:"Du reist nach Osten. Was machst du mit der Uhr?",o:["vorstellen","zurückstellen","nichts","um einen Tag vorstellen"],a:0},
 {t:"mc",m:"m12",s:44,q:"Warum verläuft die Datumsgrenze durch den Pazifik?",o:["Dort liegt kaum Land, sie zerschneidet keine Länder","Dort ist es immer Nacht","Dort ist der Nullmeridian","Der Pazifik ist am kältesten"],a:0},
@@ -2789,9 +2789,9 @@ const OCEANS=["Atlantik","Pazifik","Indischer Ozean"],DERN={"Atlantik":"der Atla
 function g25(s,la,lo){const r=Math.floor((90-la)/2.5),c=((Math.floor((lo+180)/2.5))%144+144)%144;if(!s||r<0||r>71)return".";return s[r*144+c]}
 function near25(s,la,lo){const cnt={};for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){const k=g25(s,la+dr*2.5,lo+dc*2.5);if(k!=".")cnt[k]=(cnt[k]||0)+1}return Object.keys(cnt)}
 function mapcRate(la,lo,land,T,nearL){const ocean=OCEANS.includes(T),L=g25(GEO.cl,la,lo),O=g25(GEO.co,la,lo);
-  if(!ocean){if(CGK[L]===T)return{ok:1};if((land||nearL)&&near25(GEO.cl,la,lo).some(k=>CGK[k]===T))return{ok:1}}
+  if(!ocean){if(CGK[L]===T)return{ok:1};if(!land&&nearL&&L=='.'){const nb=near25(GEO.cl,la,lo);if(nb.length&&nb.every(k=>CGK[k]===T))return{ok:1}}}
   else{if(!land&&(CGK[O]===T||near25(GEO.co,la,lo).some(k=>CGK[k]===T)))return{ok:1}}
-  let c=land?(L!="."?L:near25(GEO.cl,la,lo)[0]):(O!="."?O:near25(GEO.co,la,lo)[0]);if(!land&&!c&&L!=".")c=L;return{ok:0,c:c?CGK[c]:null}}
+  let c=land?(L!="."?L:near25(GEO.cl,la,lo)[0]):(O!="."?O:near25(GEO.co,la,lo)[0]);if(!land&&!c&&L!=".")c=L;if(c&&CGK[c]===T&&!ocean)return{ok:1};return{ok:0,c:c?CGK[c]:null}}
 function msBit(k){return 1<<MISSIONEN.findIndex(m=>m.k==k)}
 const MS_MC1=MC1.reduce((a,k)=>a|msBit(k),0),MS_ALL=(1<<MISSIONEN.length)-1;
 function msNames(ms){return MISSIONEN.filter(m=>ms&msBit(m.k)).map(m=>m.n.split(" ")[0])}
@@ -2838,7 +2838,7 @@ DQ.pair=(el,tk,A)=>{let sel=null,done=0;el.innerHTML=`<div class="dpair"><div>${
   A.solve(()=>{tk.p.forEach((x,j)=>{if(L[j].disabled)return;L[j].click();Rr.find(y=>y.dataset.v===x[1]).click()})})};
 DQ.err=(el,tk,A)=>{const w=tk.w.split(" ");el.innerHTML=`<div class="dradio"><div class="kick">📻 Funkspruch von Kadett Kiko</div><div class="dw">${w.map((x,j)=>/^[.,!?]$/.test(x)?`<span>${x}</span>`:`<button data-j="${j}">${esc(x)}</button>`).join(" ")}</div></div><div class="dsub">Ein Wort ist falsch. Tippe es an.</div>`;
   const bs=[...el.querySelectorAll(".dw button")];const good=bs.find(b=>w[+b.dataset.j]===tk.bad);
-  bs.forEach(b=>b.onclick=()=>{if(A.busy()||b.disabled)return;if(b===good){b.classList.add("ok");b.innerHTML=`<s>${esc(tk.bad)}</s> ${esc(tk.fix)}`;A.ok()}else{b.classList.add("no");b.disabled=true;A.wrong("Dieses Wort stimmt. Lies den Satz nochmals.");if(A.tries()>=2)A.hint(good)}});
+  bs.forEach(b=>b.onclick=()=>{if(A.busy()||b.disabled)return;if(b!==good&&(tk.alt||[]).includes(w[+b.dataset.j])){b.classList.add("ok");good.classList.add("ok");good.innerHTML=`<s>${esc(tk.bad)}</s> ${esc(tk.fix)}`;A.ok();return}if(b===good){b.classList.add("ok");b.innerHTML=`<s>${esc(tk.bad)}</s> ${esc(tk.fix)}`;A.ok()}else{b.classList.add("no");b.disabled=true;A.wrong("Dieses Wort stimmt. Lies den Satz nochmals.");if(A.tries()>=2)A.hint(good)}});
   A.solve(()=>good.click())};
 DQ.est=(el,tk,A)=>{el.innerHTML=`<div class="dest"><div class="dval"><b id="dv">${fmtN(tk.start)}</b> ${esc(tk.unit)}</div><input type="range" id="dr" min="${tk.min}" max="${tk.max}" step="${tk.step}" value="${tk.start}" aria-label="Wert"><div class="dmm"><span>${fmtN(tk.min)}</span><span>${fmtN(tk.max)}</span></div><div class="row"><button class="ghost" id="dm" aria-label="weniger">−</button><button class="big" id="dk">✓ Prüfen</button><button class="ghost" id="dp" aria-label="mehr">+</button></div></div>`;
   const r=$("dr"),v=$("dv");const upd=()=>{v.textContent=fmtN(+r.value)};r.oninput=upd;
