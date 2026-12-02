@@ -121,7 +121,7 @@ svg .cname{fill:#CFE3D8;font-family:"Atkinson Hyperlegible",Arial,sans-serif;fon
 .hl{display:flex;gap:2vw;flex-wrap:wrap;margin-top:1vh}
 .hl .card{padding:1.4vh 1.4vw;flex:1;min-width:220px}
 .bbar{display:flex;gap:10px;flex-wrap:wrap}
-.bbar button{min-height:52px;font-size:18px}.bbar.small button{min-height:44px;font-size:15px;padding:8px 14px}.lv.cmp button{min-height:56px;padding:6px}.lv.cmp button b{font-size:22px}.lv.cmp button small{font-size:13px}.qr{background:#fff;border-radius:14px;padding:10px;width:clamp(150px,22vh,240px);align-self:flex-start}.qr svg{display:block;width:100%;height:auto}
+.bbar button{min-height:52px;font-size:18px}.bbar.small button{min-height:44px;font-size:15px;padding:8px 14px}.lv.cmp button{min-height:56px;padding:6px}.lv.cmp button b{font-size:22px}.lv.cmp button small{font-size:13px}.qr{background:#fff;border-radius:14px;padding:10px;width:clamp(150px,22vh,240px);align-self:flex-start}.qr svg{display:block;width:100%;height:auto}.qr{cursor:zoom-in}.qrbig{position:fixed;inset:0;z-index:30;background:#07101F;display:flex;align-items:center;justify-content:center;gap:5vw;cursor:zoom-out;animation:pop .25s}.qrbig .qr{width:min(76vh,55vw);padding:2.5vh;cursor:zoom-out;align-self:center}.qrbig .side{display:flex;flex-direction:column;gap:2vh}
 .offl{background:#4A1A18;border:1px solid var(--no);border-radius:12px;padding:8px 14px;font-weight:700}
 .modal{position:fixed;inset:0;background:#000A;display:flex;align-items:center;justify-content:center;z-index:20}
 .modal .card{width:min(520px,92vw);display:flex;flex-direction:column;gap:12px}
@@ -2712,7 +2712,7 @@ function pinScreen(){stopAll();app.innerHTML=`<div class="center"><div class="ki
   const p=$("pin");p.focus();p.onkeydown=e=>{if(e.key=="Enter")go()};$("bB").onclick=home;$("bG").onclick=go;
   function go(){if(hash("kd:"+p.value)!==PINH){$("er").textContent="Falscher PIN.";return}LS.set("kd-pin",1);openGame()}}
 let bmTimer=null;
-function qr(el,c){if(!el)return;try{const q=qrcode(0,"M");q.addData("https://koordinaten.unsereklasse.ch/?c="+c);q.make();el.innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){el.remove()}}
+function qr(el,c){if(!el)return;el.title="Klicken = gross";el.onclick=()=>{const o=document.createElement("div");o.className="qrbig";o.innerHTML=`<div class="qr"></div><div class="side"><div class="kick">Spielnummer</div><div class="code">${c}</div><div class="url">koordinaten.<br>unsereklasse.ch</div><div class="sub">Scannen oder Nummer eintippen</div></div>`;document.body.appendChild(o);const q2=qrcode(0,"M");q2.addData("https://koordinaten.unsereklasse.ch/?c="+c);q2.make();o.querySelector(".qr").innerHTML=q2.createSvgTag({cellSize:4,margin:0,scalable:true});o.onclick=()=>o.remove()};try{const q=qrcode(0,"M");q.addData("https://koordinaten.unsereklasse.ch/?c="+c);q.make();el.innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){el.remove()}}
 async function openGame(resume){stopAll();let g=resume||LS.get("kd-game",null);
   if(!g||g.at<Date.now()-3*3600e3||resume===false){g={c:1000+Math.floor(Math.random()*9000),at:Date.now(),manual:[],lv:0,live:true};LS.set("kd-game",g);
     app.innerHTML=`<div class="center"><div class="radar"></div><div class="sub">Spiel wird eröffnet …</div></div>`;
