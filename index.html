@@ -132,17 +132,17 @@ svg .cname{fill:#CFE3D8;font-family:"Atkinson Hyperlegible",Arial,sans-serif;fon
 .foot{color:#6F86A8;font-size:13px;text-align:center;padding:8px}
 .foot a{color:#9FB3D1}
 .sndb{min-height:44px;min-width:44px;padding:4px 8px;font-size:20px}.shop{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.shop .sd{font:700 20px var(--fd);color:#B9AEFF;margin-right:4px}.shop button{min-height:44px;padding:4px 10px;font:700 15px var(--fb);background:#1A1640;color:#EAF2FF;border:1px solid #8C7BFF;box-shadow:none;border-radius:10px}.shop button:disabled{opacity:.4}
-.fxb{position:fixed;left:50%;top:14vh;transform:translateX(-50%);z-index:60;background:#1A1640;border:2px solid #8C7BFF;border-radius:20px;padding:14px 26px;display:flex;align-items:center;gap:14px;font:700 clamp(24px,4vw,40px) var(--fd);box-shadow:0 20px 60px #000a;animation:fxb 2.6s ease forwards;pointer-events:none}.fxb .ic{font-size:1.4em}.fxb span:last-child{font:400 18px var(--fb);color:var(--mut)}
+.fxb{position:fixed;left:50%;bottom:12vh;transform:translateX(-50%);z-index:60;background:#1A1640;border:2px solid #8C7BFF;border-radius:20px;padding:14px 26px;display:flex;align-items:center;gap:14px;font:700 clamp(24px,4vw,40px) var(--fd);box-shadow:0 20px 60px #000a;animation:fxb 2.6s ease forwards;pointer-events:none}.fxb .ic{font-size:1.4em}.fxb span:last-child{font:400 18px var(--fb);color:var(--mut)}
 @keyframes fxb{0%{transform:translate(-50%,-40px) scale(.6);opacity:0}12%{transform:translate(-50%,0) scale(1.08);opacity:1}20%{transform:translate(-50%,0) scale(1)}85%{opacity:1}100%{opacity:0;transform:translate(-50%,-20px)}}
 .fxo{position:fixed;inset:0;z-index:50}.fxo.dim{background:#07101FCC;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px}
 .fxq{background:#13243F;border:2px solid #8C7BFF;border-radius:20px;padding:20px 24px;max-width:min(640px,92vw);display:flex;flex-direction:column;gap:14px;box-shadow:0 20px 60px #000a;position:relative;z-index:2}.fxq .qq{font:600 22px/1.35 var(--fb);text-align:center}.fxq .qo{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.fxq .qo button{min-height:60px;font:700 24px var(--fd);background:#0A1628;color:#fff;border:2px solid var(--line);box-shadow:none}
 .fxq button.ok{background:#16442C;border-color:var(--ok)}.fxq button.no{background:#4A1A18;border-color:var(--no);animation:shake .35s}.fxq.small{padding:12px 18px}.fxq.top{position:fixed;top:4vh;left:50%;transform:translateX(-50%)}
-.fxo:not(.dim) .fxq:not(.top){position:fixed;left:50%;top:50%;transform:translate(-50%,-50%)}
+.fxo:not(.dim) .fxq:not(.top){position:fixed;left:0;right:0;margin:auto;width:min(640px,92vw);box-sizing:border-box;top:50%;transform:translateY(-50%)}.fxq.wide{max-width:min(960px,96vw)}.ufog.boom{animation:boom .45s forwards}.fxpill{inset:auto;left:50%;bottom:3vh;transform:translateX(-50%);background:#1A1640;border:2px solid #8C7BFF;border-radius:999px;padding:10px 20px;font:700 20px var(--fd);pointer-events:none}
 .ufo-in{animation:ufoin 1.4s ease-out both}@keyframes ufoin{0%{transform:translate(-60vw,-30vh) rotate(-20deg)}70%{transform:translate(4vw,0) rotate(6deg)}100%{transform:none}}
 .ufos{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}.ufos button{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:150px;min-height:96px;background:#0A1628;color:#fff;border:2px solid #3DDC84;box-shadow:none;font:700 20px var(--fd);animation:hover 1.6s ease-in-out infinite}.ufos button:nth-child(2){animation-delay:-.5s}.ufos button:nth-child(3){animation-delay:-1s}
 @keyframes hover{50%{transform:translateY(-8px)}}.boom{animation:boom .45s forwards!important}@keyframes boom{50%{transform:scale(1.4);filter:brightness(2)}100%{transform:scale(0);opacity:0}}
 .fx-spin #app{animation:spinall 2.2s cubic-bezier(.5,0,.3,1)}@keyframes spinall{0%{transform:none}65%{transform:rotate(720deg) scale(.6)}82%{transform:rotate(705deg) scale(.85)}100%{transform:rotate(720deg)}}
-.fx-flip #app{transform:rotate(180deg);transition:transform .8s cubic-bezier(.5,0,.3,1.4)}#app{transition:transform .8s}
+.fx-flip .mapbox svg{transform:rotate(180deg);transition:transform .8s cubic-bezier(.5,0,.3,1.4)}.mapbox svg{transition:transform .8s}
 .fx-shake #app{animation:shakeall .9s}@keyframes shakeall{10%,50%,90%{transform:translate(-10px,6px) rotate(-1.5deg)}30%,70%{transform:translate(10px,-6px) rotate(1.5deg)}}
 .crack .crk{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none}.crack{background:#07101F55}
 .rock{position:fixed;min-height:0;padding:6px;background:transparent;box-shadow:none;border:0;animation:rockfly 2.4s ease-in-out infinite alternate}@keyframes rockfly{to{transform:translate(40px,30px) rotate(160deg)}}
@@ -155,9 +155,9 @@ svg .cname{fill:#CFE3D8;font-family:"Atkinson Hyperlegible",Arial,sans-serif;fon
 @keyframes waddle{to{left:110vw}}@keyframes wob{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}.pen.slide{animation:slidedown .6s ease-in forwards!important}@keyframes slidedown{to{transform:translateY(80vh) rotate(90deg);opacity:0}}
 .aurora{display:flex;align-items:center;justify-content:center;background:linear-gradient(110deg,transparent 10%,#3DDC8466 25%,transparent 40%,#8C7BFF66 55%,transparent 70%,#3DDC8455 85%),#07101FCC;background-size:200% 100%;animation:aur 3s ease-in-out infinite alternate}@keyframes aur{to{background-position:100% 0}}
 .fx-float .opts button,.fx-float .fix .expr{animation:floaty 1.6s ease-in-out infinite alternate}.fx-float .opts button:nth-child(2){animation-delay:-.4s}.fx-float .opts button:nth-child(3){animation-delay:-.8s}.fx-float .opts button:nth-child(4){animation-delay:-1.2s}
-.fx-float .mapbox{animation:floatmap 2s ease-in-out infinite alternate}@keyframes floaty{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(30px,-20px) rotate(6deg)}100%{transform:translate(-25px,18px) rotate(-5deg)}}@keyframes floatmap{to{transform:translate(20px,-14px) rotate(2deg) scale(.96)}}
+.fx-float .mapbox{animation:floatmap 2s ease-in-out infinite alternate}@keyframes floaty{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(10px,-7px) rotate(3deg)}100%{transform:translate(-9px,6px) rotate(-3deg)}}@keyframes floatmap{to{transform:translate(12px,-8px) rotate(1.5deg) scale(.97)}}
 .lrow .bad{font-size:.55em;background:#8C7BFF;color:#07101F;border-radius:999px;padding:2px 10px;white-space:nowrap}
-.bmfx{position:fixed;left:50%;top:3vh;transform:translateX(-50%);z-index:60;background:#1A1640;border:2px solid #8C7BFF;border-radius:18px;padding:1.4vh 2vw;font:700 clamp(22px,3.4vh,40px) var(--fd);animation:fxb 4.5s ease forwards;pointer-events:none;white-space:nowrap}
+.bmfx{position:fixed;left:50%;bottom:3vh;transform:translateX(-50%);z-index:60;background:#1A1640;border:2px solid #8C7BFF;border-radius:18px;padding:1.4vh 2vw;font:700 clamp(22px,3.4vh,40px) var(--fd);animation:fxb 4.5s ease forwards;pointer-events:none;white-space:nowrap}
 .jok{position:fixed;inset:0;background:#000A;z-index:70;display:flex;align-items:center;justify-content:center}.jok .card{display:flex;flex-direction:column;gap:12px;min-width:min(520px,92vw)}.jok .card button{min-height:64px;font:700 24px var(--fd)}
 @media (prefers-reduced-motion:reduce){.fx-spin #app,.fx-shake #app,.fx-glitch #app{animation:none}.pen{animation-duration:20s!important}}
 @media (max-width:760px){
@@ -2599,13 +2599,14 @@ function attacks(L,starts){let lastAll=-1e15;const lastOn={},per={},acc=[],blk=[
     if(!(Number.isInteger(o.a)&&FX[o.a]&&typeof o.o=="string"&&Number.isInteger(o.r)&&starts[o.r]&&starts[o.r].u))continue;
     const s=starts[o.r];if(o.t<s.T1-1000||o.t>s.E)continue;const tg=cleanN(o.o);if(!okN(tg))continue;
     const w=typeof o.w=="string"?o.w:"",boss=w===""||w==="*";if(!boss&&!okN(w))continue;if(w===tg)continue;
-    if(!boss&&o.t-lastAll<GAP)continue;if(lastOn[tg]!=null&&o.t-lastOn[tg]<PROT)continue;const key=o.r+"|"+tg;if(!boss&&(per[key]||0)>=2)continue;
-    lastAll=o.t;lastOn[tg]=o.t;per[key]=(per[key]||0)+1;acc.push({id:o.id,a:o.a,o:tg,w,t:o.t,r:o.r,b:false})}
-  for(const q of blk){const tg=cleanN(q.o);const a=acc.filter(x=>x.o===tg&&x.r===q.r&&x.t<=q.t+500&&q.t-x.t<20000).pop();if(a)a.b=true}
+    if(!boss&&o.t-lastAll<GAP)continue;if(!boss&&o.t>s.E-15000)continue;const pir=o.a===20;const key=o.r+"|"+tg;
+    if(!pir){if(lastOn[tg]!=null&&o.t-lastOn[tg]<PROT)continue;if(!boss&&(per[key]||0)>=2)continue}
+    lastAll=o.t;if(!pir){lastOn[tg]=o.t;per[key]=(per[key]||0)+1}acc.push({id:o.id,a:o.a,o:tg,w,t:o.t,r:o.r,b:false,loot:null})}
+  for(const q of blk){const tg=cleanN(q.o);const a=acc.filter(x=>x.o===tg&&x.r===q.r&&x.t<=q.t+500&&q.t-x.t<20000&&x.loot==null&&!x.b).pop();if(!a)continue;if(Number.isInteger(q.k)&&a.a===20)a.loot=Math.max(0,Math.min(4,q.k));else a.b=true}
   return acc}
-function attackFree(st,r,tg){const t=now();const acc=st.atk.filter(a=>a.r===r);const last=acc.length?acc[acc.length-1].t:-1e15;const on=acc.filter(a=>a.o===tg);
-  return{gap:Math.max(0,GAP-(t-last)),prot:on.length?Math.max(0,PROT-(t-on[on.length-1].t)):0,hit:on.filter(a=>a.w!==""&&a.w!=="*").length>=2}}
-const fromLabel=w=>w===""?"Herr Andreani":w==="*"?"Zufall":w;
+function attackFree(st,r,tg){const t=now();const acc=st.atk.filter(a=>a.r===r);const last=acc.length?acc[acc.length-1].t:-1e15;const on=acc.filter(a=>a.o===tg&&a.a!==20);const s=st.starts[r];
+  return{gap:Math.max(0,GAP-(t-last)),prot:on.length?Math.max(0,PROT-(t-on[on.length-1].t)):0,hit:on.length>=2,late:!!s&&t>s.E-15000}}
+const fromLabel=w=>w===""?"Herrn Andreani":w==="*"?"":w;
 function totals(st,upto,manual){const t={};st.joins.forEach(n=>t[n]=0);for(const r in st.res){if(upto!=null&&+r>upto)continue;for(const n in st.res[r])t[n]=(t[n]||0)+st.res[r][n].p}
   if(manual)for(const m of manual)if(upto==null||m.r<=upto)t[m.n]=(t[m.n]||0)+m.p;
   return Object.entries(t).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))}
@@ -2678,33 +2679,37 @@ function play(o){/* o:{seed,lv,me,team,mix,T1,dur,onProg(k,p),onSave,onDone(res)
   function fx(a,from){if(doneFlag||!$("clk"))return;runFx(a,from,()=>!doneFlag,()=>task(i))}
   if(left()<=0){setTimeout(finish,0)}else countdown();return{abort,fx,get i(){return i}}}
 function fxClear(){document.querySelectorAll(".fxo").forEach(e=>e.remove());document.body.classList.remove("fx-spin","fx-flip","fx-float","fx-shake","fx-glitch")}
-function fxBanner(a,from){const b=document.createElement("div");b.className="fxb";b.innerHTML=`<span class="ic">${FX[a].i}</span><b>${FX[a].n}!</b><span>${from?"von "+esc(from):""}</span>`;document.body.appendChild(b);setTimeout(()=>b.remove(),2600)}
+function fxBanner(a,from){const b=document.createElement("div");b.className="fxb";b.innerHTML=`<span class="ic">${FX[a].i}</span><b>${FX[a].n}!</b><span>${from?"von "+esc(from):"Zufallsstörung"}</span>`;document.body.appendChild(b);setTimeout(()=>b.remove(),2600)}
 function fxBox(cls){const d=document.createElement("div");d.className="fxo "+(cls||"");document.body.appendChild(d);return d}
 function fxQuiz(box,q,opts,ans,done){const card=document.createElement("div");card.className="fxq";card.innerHTML=`<div class="qq">${q}</div><div class="qo">${opts.map((x,j)=>`<button data-j="${j}">${dz(x)}</button>`).join("")}</div>`;box.appendChild(card);
   card.querySelectorAll("button").forEach(b=>b.onclick=()=>{if(+b.dataset.j===ans){b.classList.add("ok");setTimeout(done,350)}else{b.classList.add("no");b.disabled=true}})}
+const RM=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+function fxPill(sec){const p=document.createElement("div");p.className="fxo fxpill";let n=sec;p.innerHTML=`⏳ <b>${n}</b> s · du kannst weiterspielen!`;document.body.appendChild(p);const iv=setInterval(()=>{n--;if(n<=0||!p.isConnected){clearInterval(iv);return}p.querySelector("b").textContent=n},1000)}
 function runFx(a,from,alive,cur){fxClear();fxBanner(a,from);snd(a==8?"pen":"fx");const R=Math.random;let ended=false;const end=()=>{if(ended)return;ended=true;fxClear()};setTimeout(end,a==2?11000:12000);
   const body=document.body,later=(ms,f)=>setTimeout(()=>{if(!ended&&alive())f()},ms);
   if(a==1){body.classList.add("fx-spin");later(2300,()=>{body.classList.remove("fx-spin");const box=fxBox("dim");const ord=shuf(R,["N","O","S","W"]);fxQuiz(box,"Schwindlig? Welche Richtung ist auf der Karte <b>oben</b>?",ord,ord.indexOf("N"),end)})}
-  if(a==2){body.classList.add("fx-flip");later(10000,end)}
+  if(a==2){body.classList.add("fx-flip");fxPill(10);later(10000,end)}
   if(a==3){const box=fxBox("dim");box.innerHTML=`<svg class="ufo-in" width="160" height="80" viewBox="0 0 90 44" aria-hidden="true"><ellipse cx="45" cy="30" rx="42" ry="11" fill="#13243F" stroke="#3DDC84" stroke-width="3"/><path d="M22 28c0-12 10-22 23-22s23 10 23 22" fill="#3DDC8433" stroke="#3DDC84" stroke-width="3"/><circle cx="30" cy="31" r="3" fill="#FFB627"/><circle cx="45" cy="33" r="3" fill="#FFB627"/><circle cx="60" cy="31" r="3" fill="#FFB627"/></svg>`;
-    later(1400,()=>{const pts=[];while(pts.length<3){const la=(Math.floor(R()*5)-2)*30,lo=(Math.floor(R()*11)-5)*30;const k=fC(la,lo);if(!pts.includes(k))pts.push(k)}const tg=pts[Math.floor(R()*3)];
-      const card=document.createElement("div");card.className="fxq";card.innerHTML=`<div class="qq">Die Aliens haben deine Aufgabe entführt! Schiess das UFO bei <b style="color:var(--gold)">${dz(tg)}</b> ab.</div><div class="ufos">${pts.map(p=>`<button data-k="${p}"><svg width="70" height="34" viewBox="0 0 90 44" aria-hidden="true"><ellipse cx="45" cy="30" rx="42" ry="11" fill="none" stroke="#3DDC84" stroke-width="3"/><path d="M22 28c0-12 10-22 23-22s23 10 23 22" fill="none" stroke="#3DDC84" stroke-width="3"/></svg><span>${dz(p)}</span></button>`).join("")}</div>`;box.appendChild(card);
-      card.querySelectorAll("button").forEach(b=>b.onclick=()=>{if(b.dataset.k===tg){b.classList.add("boom");setTimeout(end,450)}else{b.classList.add("no");b.disabled=true}})})}
+    later(1300,()=>{box.innerHTML="";const pts=[];while(pts.length<3){const la=(Math.floor(R()*5)-2)*30,lo=(Math.floor(R()*11)-5)*30;if(!pts.some(p=>p[0]==la&&p[1]==lo))pts.push([la,lo])}const tg=Math.floor(R()*3);
+      const ufo=(p,k)=>`<g class="ufog" data-k="${k}" transform="translate(${p[1]},${-p[0]})" style="cursor:pointer"><circle r="12" fill="transparent"/><ellipse cy="2" rx="9" ry="3" fill="#13243F" stroke="#3DDC84" stroke-width="1.2"/><path d="M-5 1.5c0-4 2.2-6.5 5-6.5s5 2.5 5 6.5" fill="#3DDC8433" stroke="#3DDC84" stroke-width="1.2"/></g>`;
+      const map=worldSVG({step:30,lab:"all"}).replace('id="map"','id="fxmap" style="width:min(900px,94vw);height:auto;max-height:62vh"').replace('<g id="ov"></g>',pts.map(ufo).join(""));
+      const card=document.createElement("div");card.className="fxq wide";card.innerHTML=`<div class="qq">Aliens! Schiess das UFO bei <b style="color:var(--gold)">${dz(fC(pts[tg][0],pts[tg][1]))}</b> ab.</div>${map}`;box.appendChild(card);
+      card.querySelectorAll(".ufog").forEach(g=>g.addEventListener("click",()=>{if(+g.dataset.k===tg){g.classList.add("boom");snd("ok");setTimeout(end,450)}else{g.style.opacity=.3;snd("no")}}))})}
   if(a==4){body.classList.add("fx-shake");const box=fxBox("crack");box.innerHTML=`<svg class="crk" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><path d="M210 0l-20 70 40 20-30 60 25 30-20 120M190 70l-80-30M230 90l90-40M200 150l-110 40M225 180l120 30" fill="none" stroke="#EAF2FF" stroke-width="2.5" opacity=".85"/></svg>`;
     later(900,()=>{body.classList.remove("fx-shake");let left=4;const msg=document.createElement("div");msg.className="fxq small";msg.innerHTML=`<div class="qq">Meteoroiden im Anflug! Tippe alle ${left} ab, bevor sie einschlagen.</div>`;box.appendChild(msg);
       for(let k=0;k<4;k++){const m=document.createElement("button");m.className="rock";m.style.left=(8+R()*78)+"vw";m.style.top=(18+R()*60)+"vh";m.style.animationDelay=(-R()*2)+"s";m.setAttribute("aria-label","Meteoroid");m.innerHTML=`<svg width="60" height="60" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 6l14 6 8 14-4 16-14 10-16-4-8-14 4-18z" fill="#6B4A2E" stroke="#FFB627" stroke-width="3"/><circle cx="24" cy="24" r="4" fill="#3E2A18"/><circle cx="36" cy="36" r="5" fill="#3E2A18"/></svg>`;
         m.onclick=()=>{m.classList.add("boom");m.disabled=true;left--;if(left<=0)setTimeout(end,400)};box.appendChild(m)}})}
-  if(a==5){const box=fxBox("storm");for(let k=0;k<5;k++){const cl=document.createElement("div");cl.className="cloud";cl.style.top=(10+k*16)+"vh";cl.style.animationDelay=(-k*1.3)+"s";cl.style.animationDuration=(6+k)+"s";box.appendChild(cl)}
+  if(a==5){const box=fxBox("storm");for(let k=0;k<5;k++){const cl=document.createElement("div");cl.className="cloud";cl.style.top=(10+k*16)+"vh";cl.style.animationDelay=(-k*1.3)+"s";cl.style.animationDuration=(6+k)+"s";if(RM()){cl.style.animation="none";cl.style.left=(k*16)+"vw"}box.appendChild(cl)}
     later(1200,()=>{const p=pick(R,GEO.pts.s);const o2=shuf(R,[p[2],...shuf(R,CLS.filter(x=>x!=p[2])).slice(0,2)]);fxQuiz(box,`Die Wolken verziehen sich erst, wenn du weisst: Was liegt bei <b style="color:var(--gold)">${dz(fC(p[0],p[1]))}</b>?`,o2,o2.indexOf(p[2]),end)})}
   if(a==6){body.classList.add("fx-glitch");const box=fxBox("noise");const g=46+Math.floor(R()*2),m=pick(R,[15,30,45]),wd=["","eins","zwei","drei","vier","fünf","sechs","sieben","acht","neun"],num=n=>({46:"sechsundvierzig",47:"siebenundvierzig",15:"fünfzehn",30:"dreissig",45:"fünfundvierzig"})[n];
     later(1000,()=>{const right=g+"° "+m+"′ N";const opts=shuf(R,[right,g+","+m+"° N",m+"° "+g+"′ N"]);fxQuiz(box,`<span class="rad">📡 Mission Control funkt: «${num(g)} Grad ${num(m)} Minuten Nord …»</span><br>Wie schreibt man das richtig?`,opts,opts.indexOf(right),end)})}
-  if(a==7){const box=fxBox("eclipse");const mv=e=>{box.style.setProperty("--x",e.clientX+"px");box.style.setProperty("--y",e.clientY+"px")};box.style.setProperty("--x","50vw");box.style.setProperty("--y","50vh");window.addEventListener("pointermove",mv);later(9000,()=>{window.removeEventListener("pointermove",mv);end()})}
-  if(a==8){const box=fxBox("peng");let left=6;for(let k=0;k<6;k++){const p=document.createElement("button");p.className="pen";p.style.top=(22+(k%3)*20)+"vh";p.style.animationDelay=(k*.55)+"s";p.setAttribute("aria-label","Pinguin");
+  if(a==7){const box=fxBox("eclipse");const mv=e=>{box.style.setProperty("--x",e.clientX+"px");box.style.setProperty("--y",e.clientY+"px")};box.style.setProperty("--x","50vw");box.style.setProperty("--y","50vh");window.addEventListener("pointermove",mv);window.addEventListener("pointerdown",mv);fxPill(9);later(9000,()=>{window.removeEventListener("pointermove",mv);window.removeEventListener("pointerdown",mv);end()})}
+  if(a==8){const box=fxBox("peng");let left=6;for(let k=0;k<6;k++){const p=document.createElement("button");p.className="pen";p.style.top=(22+(k%3)*20)+"vh";p.style.animationDelay=(k*.55)+"s";if(RM()){p.style.animation="none";p.style.left=(6+k*15)+"vw"}p.setAttribute("aria-label","Pinguin");
       p.innerHTML=`<svg width="64" height="80" viewBox="0 0 64 80" aria-hidden="true"><ellipse cx="32" cy="46" rx="22" ry="30" fill="#1B1F2A"/><ellipse cx="32" cy="52" rx="14" ry="22" fill="#F4F7FB"/><circle cx="32" cy="20" r="15" fill="#1B1F2A"/><circle cx="26" cy="18" r="3" fill="#fff"/><circle cx="38" cy="18" r="3" fill="#fff"/><circle cx="26" cy="18" r="1.5" fill="#000"/><circle cx="38" cy="18" r="1.5" fill="#000"/><path d="M28 24l4 5 4-5z" fill="#FFB627"/><path d="M20 76h10M34 76h10" stroke="#FFB627" stroke-width="5" stroke-linecap="round"/></svg>`;
       p.onclick=()=>{p.classList.add("slide");p.disabled=true;left--;if(left<=0)setTimeout(end,600)};box.appendChild(p)}
     const t=document.createElement("div");t.className="fxq small top";t.innerHTML=`<div class="qq">Die Pinguine haben sich verlaufen! Tipp sie an – sie rutschen zurück in die Antarktis.</div>`;box.appendChild(t);later(10500,end)}
-  if(a==9){const box=fxBox("aurora");later(1200,()=>{const q=pick(R,[["Wo sieht man Polarlichter am häufigsten?",["in der Polarzone","in den Tropen","in der gemässigten Zone"],0],["Wie heisst die Zone um den Nordpol?",["Polarzone","Tropenzone","Wüstenzone"],0],["Welche Linie liegt bei 0° Breite?",["Äquator","Nullmeridian","Polarkreis"],0]]);const o2=shuf(R,q[1]);fxQuiz(box,"Das Polarlicht blendet! "+q[0],o2,o2.indexOf(q[1][q[2]]),end)})}
-  if(a==10){body.classList.add("fx-float");later(9000,end)}
+  if(a==9){const box=fxBox("aurora");later(1200,()=>{const q=pick(R,[["Wo sieht man Polarlichter am häufigsten?",["in der Polarzone","in den Tropen","in der gemässigten Zone"],0],["Wie heisst die Zone um den Nordpol?",["Polarzone","Tropen","Subtropen"],0],["Welche Linie liegt bei 0° Breite?",["Äquator","Nullmeridian","Polarkreis"],0]]);const o2=shuf(R,q[1]);fxQuiz(box,"Das Polarlicht blendet! "+q[0],o2,o2.indexOf(q[1][q[2]]),end)})}
+  if(a==10){body.classList.add("fx-float");fxPill(9);later(9000,end)}
   if(a==20){toast("🏴‍☠️ Geklaut!","var(--or)");end()}}
 function hintSet(tk,la,lo){if(tk.map=="ch")return la!=tk.la?"Prüfe die Breite (N): Jede gestrichelte Linie ist 15′.":"Prüfe die Länge (O): Jede gestrichelte Linie ist 15′.";
   if(tk.la&&la&&Math.sign(la)!=Math.sign(tk.la))return"Norden oder Süden? N liegt über dem Äquator, S darunter.";
@@ -2746,21 +2751,24 @@ function nameScreen(c,taken){let team=false,nm=rollName(taken);
 function kidRoom(c,me,team){stopAll();const KP="kd-pend-"+c+"-"+me,KR="kd-run-"+c+"-"+me,KS="kd-sd-"+c+"-"+me,KH="kd-hit-"+c+"-"+me;let cur=null,curR=null,lastSt=null,view="wait",myRes=LS.get(KP,{}),lastSend=0;
   let sd=LS.get(KS,{n:0,sh:0}),seenA=new Set(LS.get(KH,[])),mySent=[];const saveSd=()=>LS.set(KS,sd);
   function shopHTML(){const st=lastSt,s=st&&st.start;if(!s||!s.u||!cur)return"";const a=target(st,s);const f=a?attackFree(st,s.r,a):null;
-    const cd=f&&f.gap>0?` · ${Math.ceil(f.gap/1000)} s`:"";const can=k=>sd.n>=k&&a&&f&&f.gap==0&&f.prot==0&&!f.hit;
-    return `<span class="sd" title="Sternenstaub">✦ ${sd.n}</span><button data-buy="1" ${can(10)?"":"disabled"} title="Störung an ${a?esc(a):"–"}">📡 Stören 10✦${cd}</button><button data-buy="20" ${can(8)?"":"disabled"} title="3 Sternenstaub klauen">🏴‍☠️ Klauen 8✦</button><button data-buy="2" ${sd.n>=6&&!sd.sh?"":"disabled"}>${sd.sh?"🛡 aktiv":"🛡 Schild 6✦"}</button>`}
+    const cd=f&&f.gap>0?` · ${Math.ceil(f.gap/1000)} s`:"";const can=(k,pir)=>sd.n>=k&&a&&f&&f.gap==0&&!f.late&&(pir||(f.prot==0&&!f.hit));
+    return `<span class="sd" title="Sternenstaub">✦ ${sd.n}</span><button data-buy="1" ${can(10)?"":"disabled"} title="Störung an ${a?esc(a):"–"}">📡 Stören 10✦${cd}</button><button data-buy="20" ${can(5,1)?"":"disabled"} title="bis 4 Sternenstaub klauen">🏴‍☠️ Klauen 5✦</button><button data-buy="2" ${sd.n>=6&&!sd.sh?"":"disabled"}>${sd.sh?"🛡 aktiv":"🛡 Schild 6✦"}</button>`}
   function target(st,s){const pr=st.prog[s.r]||{};const mine=(pr[me]||{p:0}).p;const ahead=st.joins.filter(n=>n!==me&&(pr[n]||{p:0}).p>mine).sort((x,y)=>(pr[x]||{p:0}).p-(pr[y]||{p:0}).p);
     for(const n of ahead){const f=attackFree(st,s.r,n);if(f.prot==0&&!f.hit)return n}return ahead[0]||null}
+  function pirTarget(st,s){const pr=st.prog[s.r]||{};const mine=(pr[me]||{p:0}).p;const ahead=st.joins.filter(n=>n!==me&&(pr[n]||{p:0}).p>mine).sort((x,y)=>(pr[x]||{p:0}).p-(pr[y]||{p:0}).p);return ahead[0]||null}
   function drawShop(){const e=$("shop");if(e){const h=shopHTML();if(e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h}}}
   app.addEventListener("click",async ev=>{const b=ev.target.closest&&ev.target.closest("[data-buy]");if(!b||b.disabled)return;const st=lastSt,s=st&&st.start;if(!s)return;const k=+b.dataset.buy;
     if(k==2){if(sd.n>=6&&!sd.sh){sd.n-=6;sd.sh=1;saveSd();toast("🛡 Schild aktiv","var(--cyan)")}drawShop();return}
-    const tg=target(st,s);if(!tg)return;const cost=k==20?8:10;if(sd.n<cost)return;sd.n-=cost;saveSd();b.disabled=true;
+    const tg=k==20?pirTarget(st,s):target(st,s);if(!tg)return;const cost=k==20?5:10;if(sd.n<cost)return;sd.n-=cost;saveSd();b.disabled=true;
     const a=k==20?20:FXT[Math.floor(Math.random()*FXT.length)];const id=await send(c,{a,o:tg,w:me,r:s.r},2);
     if(typeof id=="string"){mySent.push({id,cost,a,tg});toast(a==20?"🏴‍☠️ Pirat unterwegs …":"📡 Störsender an "+tg,"#B9AEFF")}else{sd.n+=cost;saveSd()}drawShop()});
-  function handleAtk(st){for(const x of mySent.splice(0)){const ok=st.atk.find(a=>a.id===x.id);if(ok){if(ok.a===20){sd.n+=3;saveSd();toast("🏴‍☠️ Beute: +3 ✦","var(--gold)")}}else if(R.m[x.id]){sd.n+=x.cost;saveSd();toast("Zu spät – jemand anderes war schneller. ✦ zurück","var(--mut)")}else mySent.push(x)}
+  const loot=new Set(LS.get(KH+"-l",[]));
+  function handleAtk(st){for(const x of mySent.splice(0)){const ok=st.atk.find(a=>a.id===x.id);if(ok){}else if(R.m[x.id]){sd.n+=x.cost;saveSd();toast("Zu spät – jemand anderes war schneller. ✦ zurück","var(--mut)")}else mySent.push(x)}
+    for(const a of st.atk){if(a.w===me&&a.a===20&&(a.loot!=null||a.b)&&!loot.has(a.id)){loot.add(a.id);LS.set(KH+"-l",[...loot].slice(-50));if(a.b)toast("🛡 Das Schild hat deinen Piraten abgewehrt","var(--mut)");else{sd.n+=a.loot;saveSd();toast("🏴‍☠️ Beute: +"+a.loot+" ✦","var(--gold)")}drawShop()}}
     for(const a of st.atk){if(a.o!==me||seenA.has(a.id))continue;seenA.add(a.id);LS.set(KH,[...seenA].slice(-50));if(now()-a.t>15000||!cur)continue;
       if(sd.sh&&a.w!==""){sd.sh=0;saveSd();send(c,{q:1,o:me,r:a.r},2);fxBanner(a.a,fromLabel(a.w));toast("🛡 Abgewehrt!","var(--cyan)");continue}
-      if(a.a===20){const lost=Math.min(3,sd.n);sd.n-=lost;saveSd();toast("🏴‍☠️ "+fromLabel(a.w)+" hat dir "+lost+" ✦ geklaut!","var(--or)");continue}
-      cur.fx(a.a,fromLabel(a.w))}}
+      if(a.a===20){const lost=Math.min(4,sd.n);sd.n-=lost;saveSd();send(c,{q:1,o:me,r:a.r,k:lost},3);toast("🏴‍☠️ "+fromLabel(a.w)+" hat dir "+lost+" ✦ geklaut!","var(--or)");continue}
+      sd.n+=2;saveSd();cur.fx(a.a,fromLabel(a.w));setTimeout(()=>toast("Trostpreis: +2 ✦","#B9AEFF"),2700)}}
   const R=new Room(c,upd);ROOM=R;
   function upd(){const st=state(R.list());lastSt=st;handleAtk(st);drawShop();
     if(st.over&&!cur){LS.del("kd-me");app.innerHTML=`<div class="center"><div class="kick">Spiel ${c}</div><h2 style="font-size:40px">Spiel beendet</h2><div class="sub">Danke fürs Mitspielen, ${esc(me)}!</div><button class="big" id="bN">Neues Spiel</button></div>${FOOT}`;$("bN").onclick=()=>joinCode();R.stop();return}
@@ -2847,7 +2855,7 @@ function beamer(g){try{history.replaceState(null,"","#lehrer")}catch(e){}const c
     g.r=r;g.rt=Date.now();save();shownR=null;view="round";built=null;draw()}
   let built=null,ROWH=0,rnd=null,seenB=new Set();const bmQ=[];function bmNext(){const h=bmQ.shift();if(!h){bmQ.busy=false;return}bmQ.busy=true;const d=document.createElement("div");d.className="bmfx";d.innerHTML=h;document.body.appendChild(d);setTimeout(()=>{d.remove();bmNext()},bmQ.length?2600:4500)}
   function bmFx(s,r,sr){for(const a of s.atk){if(a.r!==r||seenB.has(a.id))continue;seenB.add(a.id);if(now()-a.t>20000)continue;
-      bmQ.push(`${FX[a.a].i} ${esc(fromLabel(a.w))} → ${esc(a.o)}: ${FX[a.a].n}`);if(!bmQ.busy)bmNext()}
+      bmQ.push(`${FX[a.a].i} ${esc(a.w===""?"Herr Andreani":a.w==="*"?"Zufall":a.w)} → ${esc(a.o)}: ${FX[a.a].n}`);if(!bmQ.busy)bmNext()}
     if(sr.u&&R&&rnd&&rnd.r===r&&!rnd.done){const T=sr.E-sr.T1;if(rnd.at==null)rnd.at=sr.T1+T*(.35+Math.random()*.35);if(now()>rnd.at){rnd.done=true;const pr=s.prog[r]||{};
       const top=s.joins.slice().sort((x,y)=>(pr[y]||{p:0}).p-(pr[x]||{p:0}).p).slice(0,Math.max(1,Math.ceil(s.joins.length/2))).filter(n=>attackFree(s,r,n).prot==0);if(top.length)send(c,{a:pick(Math.random,FXT),o:pick(Math.random,top),w:"*",r},2)}}}
   function joker(s,r,n){const f=attackFree(s,r,n);const two=shuf(Math.random,FXT).slice(0,2);const m=document.createElement("div");m.className="jok";
@@ -2856,7 +2864,7 @@ function beamer(g){try{history.replaceState(null,"","#lehrer")}catch(e){}const c
   function round(s,r){const sr=s.starts[r]||{v:g.lv,d:g.d,T1:g.rt+CD,E:g.rt+CD+g.d*60000};const pr=s.prog[r]||{},rs=s.res[r]||{};
     if(built!==r||!$("lr")){built=r;app.innerHTML=`<div class="bm" style="grid-template-columns:minmax(280px,24vw) 1fr"><div class="side"><div class="kick">Runde ${r} · ${LV[sr.v].n} · ${sr.d} Min.</div><div class="timer" id="tm"></div><div class="cnt" id="lc"></div>${net()}
       <div class="pill" style="align-self:flex-start">Spiel ${c} · koordinaten.unsereklasse.ch</div>
-      <div class="bbar"><button class="big" id="bA">Runde beenden</button></div>${sr.u?`<div class="sub">👾 Störaktionen an · Rufzeichen anklicken = Lehrer-Joker</div>`:""}</div><div><div class="kick" style="margin-bottom:1vh">Live-Rangliste</div><div class="lr" id="lr"></div></div></div>`;
+      <div class="bbar"><button class="big" id="bA">Runde beenden</button></div>${sr.u?`<div class="pill" style="align-self:flex-start;border-color:#8C7BFF;color:#EAF2FF;font-size:clamp(15px,2vh,22px)">👾 Rufzeichen anklicken = Lehrer-Joker</div>`:""}</div><div><div class="kick" style="margin-bottom:1vh">Live-Rangliste</div><div class="lr" id="lr"></div></div></div>`;
       $("bA").onclick=()=>{if(now()<sr.E-1000&&!window.confirm("Runde jetzt schon beenden?"))return;endRound(r)};
       clearInterval(bmTimer);let tn=0;const tick=()=>{const e=$("tm");if(!e)return;if(sr.u&&++tn%4==0){try{bmFx(st(),r,sr)}catch(x){}}const ms=sr.T1-now();if(ms>0){e.textContent=Math.ceil(ms/800);e.className="timer cd"}else{const l=Math.max(0,(sr.E-now())/1000);e.textContent=fmtT(Math.ceil(l));e.className="timer"+(l<=10?" low":"");if(l<=0&&now()>sr.E+4000&&R)endRound(r)}};tick();bmTimer=setInterval(tick,250)}
     const arr=s.joins.map(n=>{const q=rs[n]?{k:rs[n].k,p:rs[n].p}:pr[n]||{k:0,p:0};return[n,q.p,q.k]}).sort((a,b)=>b[1]-a[1]||b[2]-a[2]||a[0].localeCompare(b[0],"de"));
