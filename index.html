@@ -131,7 +131,7 @@ svg .cname{fill:#CFE3D8;font-family:"Atkinson Hyperlegible",Arial,sans-serif;fon
 .modal input{font-size:28px;letter-spacing:0;max-width:none;text-align:left}
 .foot{color:#6F86A8;font-size:13px;text-align:center;padding:8px}
 .foot a{color:#9FB3D1}
-.shop{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.shop .sd{font:700 20px var(--fd);color:#B9AEFF;margin-right:4px}.shop button{min-height:44px;padding:4px 10px;font:700 15px var(--fb);background:#1A1640;color:#EAF2FF;border:1px solid #8C7BFF;box-shadow:none;border-radius:10px}.shop button:disabled{opacity:.4}
+.sndb{min-height:44px;min-width:44px;padding:4px 8px;font-size:20px}.shop{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.shop .sd{font:700 20px var(--fd);color:#B9AEFF;margin-right:4px}.shop button{min-height:44px;padding:4px 10px;font:700 15px var(--fb);background:#1A1640;color:#EAF2FF;border:1px solid #8C7BFF;box-shadow:none;border-radius:10px}.shop button:disabled{opacity:.4}
 .fxb{position:fixed;left:50%;top:14vh;transform:translateX(-50%);z-index:60;background:#1A1640;border:2px solid #8C7BFF;border-radius:20px;padding:14px 26px;display:flex;align-items:center;gap:14px;font:700 clamp(24px,4vw,40px) var(--fd);box-shadow:0 20px 60px #000a;animation:fxb 2.6s ease forwards;pointer-events:none}.fxb .ic{font-size:1.4em}.fxb span:last-child{font:400 18px var(--fb);color:var(--mut)}
 @keyframes fxb{0%{transform:translate(-50%,-40px) scale(.6);opacity:0}12%{transform:translate(-50%,0) scale(1.08);opacity:1}20%{transform:translate(-50%,0) scale(1)}85%{opacity:1}100%{opacity:0;transform:translate(-50%,-20px)}}
 .fxo{position:fixed;inset:0;z-index:50}.fxo.dim{background:#07101FCC;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px}
@@ -2615,6 +2615,13 @@ const NW=["Komet","Falke","Orbit","Nova","Rakete","Pulsar","Meteor","Quasar","Sa
 const NAMERX=new RegExp("^(Team )?("+NW.join("|")+") [0-9]{1,2}$");
 function rollName(taken){for(let i=0;i<200;i++){const n=NW[Math.floor(Math.random()*NW.length)]+" "+(2+Math.floor(Math.random()*98));if(!taken.has(n))return n}return"Komet "+Date.now()%1000}
 /* ---------- Hilfen ---------- */
+/* ---------- Ton (freiwillig, Standard aus) ---------- */
+let SND=LS.get("kd-snd",0),AC=null;
+function snd(k){if(!SND)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t0=AC.currentTime;
+  const seq={ok:[[660,.06],[990,.1]],no:[[180,.18]],fx:[[300,.08],[500,.08],[800,.12]],cd:[[520,.12]],go:[[880,.25]],end:[[523,.1],[659,.1],[784,.1],[1046,.3]],pen:[[1400,.05],[1700,.05]],coin:[[1200,.05],[1600,.08]]}[k]||[];
+  let t=t0;for(const[f,d]of seq){const o=AC.createOscillator(),g=AC.createGain();o.type=k=="no"?"sawtooth":"triangle";o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.18,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.02);t+=d*.9}}catch(e){}}
+function sndBtn(){return `<button class="ghost sndb" data-snd="1" aria-label="Ton ein oder aus" title="Ton ein/aus">${SND?"🔊":"🔇"}</button>`}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-snd]");if(!b)return;SND=SND?0:1;LS.set("kd-snd",SND);document.querySelectorAll("[data-snd]").forEach(x=>x.textContent=SND?"🔊":"🔇");if(SND)snd("ok")});
 function toast(t,col){const e=$("toast");e.textContent=t;e.style.color=col||"var(--ok)";e.classList.remove("go");void e.offsetWidth;e.classList.add("go")}
 function fmtT(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
 function points(tp,z,fin){return tp+(fin?Math.max(0,Math.round(200-2*z)):0)}
@@ -2627,7 +2634,7 @@ function play(o){/* o:{seed,lv,me,team,mix,T1,dur,onProg(k,p),onSave,onDone(res)
   if(o.resume){({i,err,tp,streak}=o.resume);missed=o.resume.missed||[]}
   const left=()=>Math.max(0,(END-now())/1000);
   function tick(){const c=$("clk");const l=left();if(c){c.textContent=fmtT(Math.ceil(l));c.classList.toggle("low",l<=10)}if(l<=0)finish()}
-  function header(){return `<div class="top"><div class="me">${esc(o.me||"Allein üben")}</div>${o.shop?`<div id="shop" class="shop"></div>`:""}<div class="hud"><span class="pill">✓ <b id="hk">${i}</b></span><span class="pill" style="color:var(--gold)"><b id="hp">${tp}</b>&nbsp;Punkte</span></div><div class="streak" id="stk">${streak>=2?"🔥 "+streak:""}</div><div class="clock" id="clk">${fmtT(Math.ceil(left()))}</div>${o.top||""}</div>`}
+  function header(){return `<div class="top"><div class="me">${esc(o.me||"Allein üben")}</div>${o.shop?`<div id="shop" class="shop"></div>`:""}<div class="hud"><span class="pill">✓ <b id="hk">${i}</b></span><span class="pill" style="color:var(--gold)"><b id="hp">${tp}</b>&nbsp;Punkte</span></div><div class="streak" id="stk">${streak>=2?"🔥 "+streak:""}</div>${sndBtn()}<div class="clock" id="clk">${fmtT(Math.ceil(left()))}</div>${o.top||""}</div>`}
   const first=()=>{};
   function answerOf(tk){return tk.t=="set"?fmtAny(tk,tk.la,tk.lo):tk.opts[tk.ans]}
   function qOf(tk){return tk.t=="set"?"Punkt setzen: "+fmtAny(tk,tk.la,tk.lo):tk.t=="where"?"Wo liegt "+fC(tk.la,tk.lo)+"?":tk.t=="fix"?"Fehler in "+tk.ex:"Gelber Punkt ablesen"}
@@ -2659,14 +2666,14 @@ function play(o){/* o:{seed,lv,me,team,mix,T1,dur,onProg(k,p),onSave,onDone(res)
         const msg=tk.t=="where"?"Schau, wo der Punkt liegt: im Meer oder auf einem Kontinent?":tk.t=="fix"?"Denk daran: Breite höchstens 90°, Länge höchstens 180°, Minuten höchstens 59. Die Breite kommt zuerst.":(tk.why&&tk.why[j])||"Schau nochmal genau.";
         wrong(msg);if(tk.t=="where"&&!ov.querySelector(".reveal"))ov.insertAdjacentHTML("beforeend",mark(tk,tk.la,tk.lo,"reveal",rr(tk)*1.5));
         if(tries>=2){const g=ob.querySelector(`[data-j="${tk.ans}"]`);g.classList.add("hint")}}})}
-  function ok(){if(doneFlag)return;busy=true;if(tries==0){streak++}else streak=0;o.onOk&&o.onOk(tries==0,streak);tp+=Math.max(25,100-25*tries);if(tries>0)missed.push({q:qOf(task(i)),a:answerOf(task(i))});
+  function ok(){if(doneFlag)return;busy=true;if(tries==0){streak++}else streak=0;o.onOk&&o.onOk(tries==0,streak);snd("ok");tp+=Math.max(25,100-25*tries);if(tries>0)missed.push({q:qOf(task(i)),a:answerOf(task(i))});
     const fb=$("fb");fb.className="fb ok";fb.textContent=tries==0?pick(Math.random,["Treffer!","Genau!","Volltreffer!","Stark!","Richtig!"]):"Richtig!";
     if(tries==0&&streak>=3)toast("🔥 "+streak+"er-Serie!","var(--or)");
     i++;const hk=$("hk"),hp=$("hp");if(hk)hk.textContent=i;if(hp)hp.textContent=tp;o.onSave&&o.onSave({i,err,tp,streak,missed});o.onProg&&o.onProg(i,tp);setTimeout(()=>{busy=false;show()},650)}
-  function wrong(msg){tries++;err++;streak=0;const fb=$("fb");fb.className="fb no";fb.innerHTML=msg;const s=$("stk");if(s)s.textContent=""}
-  function finish(){if(doneFlag)return;doneFlag=true;clearInterval(timer);toast("Zeit um!","var(--gold)");o.onDone({p:tp,z:o.dur,e:err,k:i,missed})}
+  function wrong(msg){snd("no");tries++;err++;streak=0;const fb=$("fb");fb.className="fb no";fb.innerHTML=msg;const s=$("stk");if(s)s.textContent=""}
+  function finish(){if(doneFlag)return;doneFlag=true;clearInterval(timer);toast("Zeit um!","var(--gold)");snd("end");o.onDone({p:tp,z:o.dur,e:err,k:i,missed})}
   function abort(){if(doneFlag)return null;doneFlag=true;clearInterval(timer);return{p:tp,z:o.dur,e:err,k:i,missed}}
-  function countdown(){const ms=T1-now();if(ms<=0){show();timer=setInterval(tick,250);return}const n=Math.ceil(ms/800);
+  let lastN=0;function countdown(){const ms=T1-now();if(ms<=0){snd("go");show();timer=setInterval(tick,250);return}const n=Math.ceil(ms/800);if(n!==lastN){lastN=n;snd("cd")}
     app.innerHTML=`<div class="center"><div class="kick">${esc(o.me||"")} · ${LV[o.lv].n} · ${Math.round(o.dur/60)} Min.</div><div class="score cdn" style="font-size:clamp(120px,24vw,220px)">${n}</div><div class="sub">Löse so viele Aufgaben wie möglich!</div></div>`;setTimeout(countdown,Math.min(250,ms))}
   function fx(a,from){if(doneFlag||!$("clk"))return;runFx(a,from,()=>!doneFlag,()=>task(i))}
   if(left()<=0){setTimeout(finish,0)}else countdown();return{abort,fx,get i(){return i}}}
@@ -2675,7 +2682,7 @@ function fxBanner(a,from){const b=document.createElement("div");b.className="fxb
 function fxBox(cls){const d=document.createElement("div");d.className="fxo "+(cls||"");document.body.appendChild(d);return d}
 function fxQuiz(box,q,opts,ans,done){const card=document.createElement("div");card.className="fxq";card.innerHTML=`<div class="qq">${q}</div><div class="qo">${opts.map((x,j)=>`<button data-j="${j}">${dz(x)}</button>`).join("")}</div>`;box.appendChild(card);
   card.querySelectorAll("button").forEach(b=>b.onclick=()=>{if(+b.dataset.j===ans){b.classList.add("ok");setTimeout(done,350)}else{b.classList.add("no");b.disabled=true}})}
-function runFx(a,from,alive,cur){fxClear();fxBanner(a,from);const R=Math.random;let ended=false;const end=()=>{if(ended)return;ended=true;fxClear()};setTimeout(end,a==2?11000:12000);
+function runFx(a,from,alive,cur){fxClear();fxBanner(a,from);snd(a==8?"pen":"fx");const R=Math.random;let ended=false;const end=()=>{if(ended)return;ended=true;fxClear()};setTimeout(end,a==2?11000:12000);
   const body=document.body,later=(ms,f)=>setTimeout(()=>{if(!ended&&alive())f()},ms);
   if(a==1){body.classList.add("fx-spin");later(2300,()=>{body.classList.remove("fx-spin");const box=fxBox("dim");const ord=shuf(R,["N","O","S","W"]);fxQuiz(box,"Schwindlig? Welche Richtung ist auf der Karte <b>oben</b>?",ord,ord.indexOf("N"),end)})}
   if(a==2){body.classList.add("fx-flip");later(10000,end)}
@@ -2764,7 +2771,7 @@ function kidRoom(c,me,team){stopAll();const KP="kd-pend-"+c+"-"+me,KR="kd-run-"+
     if(view=="wait"&&s&&(myRes[s.r]||(st.res[s.r]&&st.res[s.r][me]))){curR=s.r;view="done"}
     if(view=="wait")drawWait(st);else if(view=="done")drawDone(st)}
   function drawWait(st){app.innerHTML=`<div class="center"><div class="radar"></div><div class="call">${esc(me)}</div><h2 style="font-size:30px">Bereit</h2><div class="sub">Warte auf Herrn Andreani …</div>
-    <div class="pill">Spiel ${c} · ${st?st.joins.length:"–"} dabei</div><div class="sub" style="font-size:16px">So geht’s: Löse in der Zeit so viele Aufgaben wie möglich.</div>${R.ok?"":`<div class="offl">Verbindung wird gesucht …</div>`}${!R.ok&&R.badSince&&Date.now()-R.badSince>15000?`<button class="ghost" id="bO">Ohne Verbindung spielen</button>`:""}</div>${FOOT}`;const bo=$("bO");if(bo)bo.onclick=()=>offline(c)}
+    <div class="pill">Spiel ${c} · ${st?st.joins.length:"–"} dabei</div><div class="sub" style="font-size:16px">So geht’s: Löse in der Zeit so viele Aufgaben wie möglich.</div><div class="row" style="align-items:center;gap:8px">${sndBtn()}<span class="sub" style="font-size:15px">Ton ist freiwillig – nur mit Kopfhörern.</span></div>${R.ok?"":`<div class="offl">Verbindung wird gesucht …</div>`}${!R.ok&&R.badSince&&Date.now()-R.badSince>15000?`<button class="ghost" id="bO">Ohne Verbindung spielen</button>`:""}</div>${FOOT}`;const bo=$("bO");if(bo)bo.onclick=()=>offline(c)}
   function startRound(s){view="play";curR=s.r;const run=LS.get(KR,null);const resume=run&&run.r==s.r&&run.x==s.x?run:null;
     cur=play({seed:s.x,lv:s.v,me,team,mix:hash(me+":"+s.r),T1:s.T1,dur:s.d*60,resume,shop:s.u,onOk:(first,stk)=>{if(!s.u)return;sd.n+=1+(first&&stk>0&&stk%5==0?3:0);saveSd();drawShop()},onSave:z=>LS.set(KR,{...z,r:s.r,x:s.x}),onProg:(k,p)=>send(c,{g:me,r:s.r,k,p},2),onDone:res=>{cur=null;submit(s.r,res)}})}
   async function resend(r){const res=myRes[r];const ok=await send(c,{f:me,r,p:res.p,z:res.z,e:res.e,k:res.k},2);if(ok){res.pend=false;LS.set(KP,myRes);if(view=="done")drawDone(state(R.list()))}}
