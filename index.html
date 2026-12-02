@@ -128,6 +128,7 @@ svg .cname{fill:#CFE3D8;font-family:"Atkinson Hyperlegible",Arial,sans-serif;fon
 .dearth{width:min(520px,100%);display:flex;flex-direction:column;align-items:center;gap:8px}.dearth svg{width:100%}.dsun{fill:#FFB627}.dray{stroke:#FFB627;stroke-width:3;stroke-dasharray:6 5}.dday{fill:#5BD6FF}.dnight{fill:#13243F;stroke:#5BD6FF;stroke-width:2}.dbasel{fill:#FF5A4E;stroke:#fff;stroke-width:2}.dbl{fill:var(--ink);font-size:14px;font-weight:700}.dpole{fill:var(--ink)}
 .dq-wind .dchips button{min-width:58px;min-height:46px;padding:4px 8px}.dwind{position:relative;width:min(300px,80vw,33vh);aspect-ratio:1}.dwind svg{width:100%;height:100%}.drose{fill:#13243F;stroke:#FFB627;stroke-width:2}.drose2{stroke:#FFB627;stroke-width:2}.wslot{background:#0A1628;border:2px dashed #FFB627;color:#FFB627;box-shadow:none;position:absolute;transform:translate(-50%,-50%);min-width:54px;min-height:46px;font:700 20px var(--fd);padding:2px 6px}.wslot.ok{background:#16442C;border-color:var(--ok);color:var(--ok);opacity:1}
 .dq-mapc .stage{width:100%}.dq .reveal{fill:#3DDC8440!important;stroke:#3DDC84!important;stroke-width:1.8!important;opacity:1!important}.dearth .reveal{stroke-width:4!important}.dq-mapc .mapbox{overflow-x:auto!important}.dq-mapc .mapbox svg{width:100%;height:auto;max-height:calc(100vh - 300px)}@media (max-width:760px){.dq-mapc .mapbox svg{width:auto!important;height:min(52vh,430px)!important;max-height:none}}
+.hwc{padding:12px 20px;text-align:center}.hwcode{font:700 clamp(30px,6vw,44px) var(--fd);letter-spacing:.08em;color:var(--gold);user-select:all}
 .podium{display:flex;align-items:flex-end;justify-content:center;gap:1.5vw;height:38vh;margin-top:1vh}
 .pod{width:min(22vw,280px);display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
 .pod .nm{font:700 clamp(22px,3.6vh,42px) var(--fd);text-align:center;opacity:0;animation:drop .6s forwards}
@@ -3040,11 +3041,22 @@ function hintSet(tk,la,lo){if(tk.map=="ch")return la!=tk.la?"Prüfe die Breite (
   if(la==tk.lo&&lo==tk.la)return"Zuerst die Breite (Linien quer), dann die Länge (Linien von oben nach unten).";
   return la!=tk.la?"Fast! Zähle die Breite vom Äquator aus nochmals ab.":"Fast! Zähle die Länge vom Nullmeridian aus nochmals ab."}
 /* ---------- Startseite ---------- */
+/* ---------- Hausaufgaben-Code (ohne Namen, ohne Server) ---------- */
+const HC="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+function hwSig(body){const h=hash("kd-ha7|"+body);return HC[h%32]+HC[(h>>>5)%32]+HC[(h>>>10)%32]}
+function hwCode(lv,ms,k,e){const d=new Date(),dd=String(d.getDate()).padStart(2,"0")+String(d.getMonth()+1).padStart(2,"0");const L="SMPD"[lv]+(lv==3?(ms||0).toString(16).toUpperCase():"");const body=`${L}-${dd}-${k}-${e}`;return body+"-"+hwSig(body)}
+function hwRead(code){const c=String(code||"").toUpperCase().replace(/\s+/g,"").replace(/O/g,"0").replace(/I/g,"1");const m=c.match(/^([SMPD])([0-9A-F]{0,3})-(\d{4})-(\d{1,3})-(\d{1,3})-([A-Z2-9]{3})$/);if(!m)return null;
+  const body=`${m[1]}${m[2]}-${m[3]}-${m[4]}-${m[5]}`;if(hwSig(body)!==m[6])return{ok:false};const lv="SMPD".indexOf(m[1]);
+  return{ok:true,lv,ms:lv==3?parseInt(m[2]||"0",16):0,date:(+m[3].slice(0,2))+"."+(+m[3].slice(2))+".",k:+m[4],e:+m[5]}}
+function hwCheck(){const m=document.createElement("div");m.className="modal";m.innerHTML=`<div class="card"><div class="kick">Hausaufgabe prüfen</div><input id="hwi" placeholder="z. B. D3F-0212-24-3-K7Q" autocomplete="off" style="font:700 24px var(--fd);text-transform:uppercase;letter-spacing:.06em"><div id="hwo" class="sub" style="min-height:60px"></div><div class="row"><button class="big" id="hwg">Prüfen</button><button class="ghost" id="hwx">Schliessen</button></div></div>`;document.body.appendChild(m);
+  const go=()=>{const r=hwRead($("hwi").value),o=$("hwo");if(!r){o.innerHTML="Das ist kein gültiger Code. Tippfehler?";return}if(!r.ok){o.innerHTML="❌ <b>Code stimmt nicht.</b> Er wurde verändert oder falsch abgeschrieben.";return}
+    o.innerHTML=`✅ <b>Echt.</b> ${LV[r.lv].n}${r.lv==3?" ("+esc(msSum(r.ms||MS_MC1))+")":""} · am ${r.date} · <b>${r.k} Aufgaben gelöst</b> · ${r.e} Fehler`};
+  $("hwg").onclick=go;$("hwi").onkeydown=e=>{if(e.key=="Enter")go()};$("hwx").onclick=()=>m.remove();$("hwi").focus()}
 function home(){stopAll();try{if(location.hash)history.replaceState(null,"",location.pathname+location.search)}catch(e){}app.innerHTML=`<div class="center"><div class="kick">Mission Control · Planet Erde</div><div class="logo"><h1>Koordinaten-<span>Duell</span></h1></div>
   <div class="sub">Finde Punkte auf der Erde. Schneller als die anderen.</div>
   <div class="row" style="margin-top:10px"><button class="big" id="bJ">Mitspielen</button><button class="big cy" id="bS">Allein üben</button></div>
-  <div style="margin-top:28px"><button class="ghost" id="bL">Lehrperson</button></div></div>${FOOT}`;
-  $("bJ").onclick=joinCode;$("bS").onclick=soloPick;$("bL").onclick=pinScreen}
+  <div class="row" style="margin-top:28px"><button class="ghost" id="bL">Lehrperson</button><button class="ghost" id="bHw">🔎 Hausaufgaben-Code prüfen</button></div></div>${FOOT}`;
+  $("bJ").onclick=joinCode;$("bS").onclick=soloPick;$("bL").onclick=pinScreen;$("bHw").onclick=hwCheck}
 let ROOM=null,kidTimer=null;function stopAll(){if(ROOM){ROOM.stop();ROOM=null}clearInterval(kidTimer);clearInterval(bmTimer)}
 /* ---------- Kind: beitreten ---------- */
 function joinCode(pre){stopAll();app.innerHTML=`<div class="center"><div class="kick">Schritt 1 von 2</div><h2 style="font-size:34px">Spielnummer</h2><div class="sub">Sie steht gross am Beamer.</div>
@@ -3151,7 +3163,7 @@ function soloPick(){stopAll();const best=LS.get("kd-best2",{});app.innerHTML=`<d
       bindMs(app,()=>ms,v=>{ms=v;LS.set("kd-ms",ms);pick()});$("bB").onclick=soloPick;$("bG").onclick=()=>{b.dataset.ok=1;b.click()}};pick();return}
     const go=()=>{h=play({seed:Math.floor(Math.random()*1e8),lv,ms,me:"Training · "+LV[lv].n,T1:now()+CD,dur:120,top:`<button class="ghost" id="bX" style="min-height:44px;padding:6px 14px">✕ Beenden</button>`,onDone:res=>{const nb=!best[lv]||res.p>best[lv];if(nb){best[lv]=res.p;LS.set("kd-best2",best)}
       setTimeout(()=>{app.innerHTML=`<div class="center"><div class="kick">Training · ${LV[lv].n}</div><div class="score">${res.p}</div><div class="sub" style="font-size:22px">Punkte</div>${nb?`<div class="badge" style="background:#2A2410;color:var(--gold);border-color:var(--gold)">★ Neuer Rekord</div>`:""}
-      <div class="stats"><div class="stat"><b>${res.k}</b><span>gelöst</span></div><div class="stat"><b>${res.e}</b><span>Fehler</span></div></div>${knifflig(res.missed)}<div class="row"><button class="big" id="bA">Nochmals</button><button class="ghost" id="bB">Andere Stufe</button></div></div>${FOOT}`;
+      <div class="stats"><div class="stat"><b>${res.k}</b><span>gelöst</span></div><div class="stat"><b>${res.e}</b><span>Fehler</span></div></div>${res.k>0?`<div class="card hwc"><div class="kick">Hausaufgaben-Code</div><div class="hwcode">${hwCode(lv,ms,res.k,res.e)}</div><div class="sub" style="font-size:15px">Schreib ihn ins Heft oder zeig ihn Herrn Andreani.</div></div>`:""}${knifflig(res.missed)}<div class="row"><button class="big" id="bA">Nochmals</button><button class="ghost" id="bB">Andere Stufe</button></div></div>${FOOT}`;
       $("bA").onclick=go;$("bB").onclick=soloPick},900)}})};
     go();document.addEventListener("click",function hx(e){if(e.target&&e.target.id=="bX"){if(h)h.abort();soloPick();document.removeEventListener("click",hx)}})})}
 /* ---------- Lehrperson ---------- */
