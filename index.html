@@ -2657,7 +2657,7 @@ function attacks(L,starts){let lastAll=-1e15;const lastOn={},per={},acc=[],blk=[
   for(const o of L){if(o.q===1&&typeof o.o=="string"&&Number.isInteger(o.r)){blk.push(o);continue}
     if(!(Number.isInteger(o.a)&&FX[o.a]&&typeof o.o=="string"&&Number.isInteger(o.r)&&starts[o.r]&&starts[o.r].u))continue;
     const s=starts[o.r];if(o.t<s.T1-1000||o.t>s.E)continue;const tg=cleanN(o.o);if(!okN(tg))continue;
-    const w=typeof o.w=="string"?o.w:"",boss=w===""||w==="*";if(!boss&&!okN(w))continue;if(w===tg)continue;
+    const w=typeof o.w=="string"?o.w:"",boss=w===""||w==="*";if(!boss&&!okN(w))continue;if(w===tg&&o.a===20)continue;
     if(!boss&&o.t-lastAll<GAP)continue;if(!boss&&o.t>s.E-15000)continue;const pir=o.a===20;const key=o.r+"|"+tg;
     if(!pir){if(lastOn[tg]!=null&&o.t-lastOn[tg]<PROT)continue;if(!boss&&(per[key]||0)>=2)continue}
     lastAll=o.t;if(!pir){lastOn[tg]=o.t;per[key]=(per[key]||0)+1}acc.push({id:o.id,a:o.a,o:tg,w,t:o.t,r:o.r,b:false,loot:null})}
@@ -2994,7 +2994,7 @@ function play(o){/* o:{seed,lv,me,team,mix,T1,dur,onProg(k,p),onSave,onDone(res)
   function fx(a,from){if(doneFlag||!$("clk"))return;runFx(a,from,()=>!doneFlag,()=>task(i))}
   if(left()<=0){setTimeout(finish,0)}else countdown();return{abort,fx,get i(){return i}}}
 function fxClear(){document.querySelectorAll(".fxo").forEach(e=>e.remove());document.body.classList.remove("fx-spin","fx-flip","fx-float","fx-shake","fx-glitch","fx-abduct")}
-function fxBanner(a,from,blk){const b=document.createElement("div");b.className="fxb";b.innerHTML=`<span class="ic">${FX[a].i}</span><b>${FX[a].n}${blk?" – 🛡 abgewehrt":""}!</b><span>${from?"von "+esc(from):"Zufallsstörung"}</span>`;document.body.appendChild(b);setTimeout(()=>b.remove(),2600)}
+function fxBanner(a,from,blk){const b=document.createElement("div");b.className="fxb";b.innerHTML=`<span class="ic">${FX[a].i}</span><b>${FX[a].n}${blk?" – 🛡 abgewehrt":""}!</b><span>${from?(from.startsWith("🪃")?esc(from):"von "+esc(from)):"Zufallsstörung"}</span>`;document.body.appendChild(b);setTimeout(()=>b.remove(),2600)}
 function fxBox(cls){const d=document.createElement("div");d.className="fxo "+(cls||"");document.body.appendChild(d);return d}
 function fxQuiz(box,q,opts,ans,done){const card=document.createElement("div");card.className="fxq";card.innerHTML=`<div class="qq">${q}</div><div class="qo">${opts.map((x,j)=>`<button data-j="${j}">${dz(x)}</button>`).join("")}</div>`;box.appendChild(card);
   card.querySelectorAll("button").forEach(b=>b.onclick=()=>{if(+b.dataset.j===ans){b.classList.add("ok");setTimeout(done,350)}else{b.classList.add("no");b.disabled=true}})}
@@ -3075,22 +3075,25 @@ function kidRoom(c,me,team){stopAll();const KP="kd-pend-"+c+"-"+me,KR="kd-run-"+
   let sd=LS.get(KS,{n:0,sh:0}),seenA=new Set(LS.get(KH,[])),mySent=[];const saveSd=()=>LS.set(KS,sd);
   function shopHTML(){const st=lastSt,s=st&&st.start;if(!s||!s.u||!cur)return"";const a=target(st,s);const f=a?attackFree(st,s.r,a):null;
     const cd=f&&f.gap>0?`<span class="lg"> · ${Math.ceil(f.gap/1000)} s</span>`:"";const can=(k,pir)=>sd.n>=k&&a&&f&&f.gap==0&&!f.late&&(pir||(f.prot==0&&!f.hit));
-    const why=(k,pir)=>sd.n<k?`Noch ${k-sd.n} ✦ sammeln: Jede richtige Antwort gibt 1 ✦.`:!a?"Niemand ist vor dir. Stören geht nur gegen Kinder mit mehr Punkten.":f.late?"Die Runde ist fast vorbei.":f.gap>0?`Gerade erst gab es eine Störung. Warte noch ${Math.ceil(f.gap/1000)} s.`:!pir&&(f.prot>0||f.hit)?"Dieses Kind ist gerade geschützt.":"";
+    const why=(k,pir)=>pir&&!pirTarget(st,s)?"Piraten fahren nur zu Kindern mit mehr Punkten.":sd.n<k?`Noch ${k-sd.n} ✦ sammeln: Jede richtige Antwort gibt 1 ✦.`:!a?"Gerade ist niemand frei zum Stören.":f.late?"Die Runde ist fast vorbei.":f.gap>0?`Gerade erst gab es eine Störung. Warte noch ${Math.ceil(f.gap/1000)} s.`:!pir&&(f.prot>0||f.hit)?"Dieses Kind ist gerade geschützt.":"";
     const att=(k,pir)=>can(k,pir)?"":`class="off" aria-disabled="true" data-why="${esc(why(k,pir))}"`;
-    return `<span class="sd" title="Sternenstaub">✦ ${sd.n}</span><button data-buy="1" ${sd.free>0?att(0):att(8)} ${sd.free>0?'style="border-color:var(--ok);color:var(--ok)"':""} title="Störung an ${a?esc(a):"–"}">📡${sd.free>0?`<span class="lg"> Stören</span> 🎁${sd.free>1?" ×"+sd.free:""}`:`<span class="lg"> Stören</span> 8<span class="lg">✦</span>`}${cd}</button><button data-buy="20" ${att(5,1)} title="Ein Pirat holt bis 4 Sternenstaub">🏴‍☠️<span class="lg"> Piratenfahrt</span> 5<span class="lg">✦</span></button><button data-buy="2" ${sd.sh?'class="on" aria-disabled="true" data-why="Dein Schild ist schon aktiv."':sd.n>=6?"":`class="off" aria-disabled="true" data-why="Noch ${6-sd.n} ✦ sammeln: Jede richtige Antwort gibt 1 ✦."`}>${sd.sh?"🛡<span class=\"lg\"> aktiv</span><span class=\"sm\">✓</span>":"🛡<span class=\"lg\"> Schild</span> 6<span class=\"lg\">✦</span>"}</button>`}
+    return `<span class="sd" title="Sternenstaub">✦ ${sd.n}</span><button data-buy="1" ${sd.free>0?att(0):att(isDown(st,s,a)?14:8)} ${sd.free>0?'style="border-color:var(--ok);color:var(--ok)"':""} title="Störung an ${a?esc(a):"–"}">📡${sd.free>0?`<span class="lg"> Stören</span> 🎁${sd.free>1?" ×"+sd.free:""}`:`<span class="lg"> Stören</span> ${isDown(st,s,a)?14:8}<span class="lg">✦</span>`}${cd}</button><button data-buy="20" ${att(5,1)} title="Ein Pirat holt bis 4 Sternenstaub">🏴‍☠️<span class="lg"> Piratenfahrt</span> 5<span class="lg">✦</span></button><button data-buy="2" ${sd.sh?'class="on" aria-disabled="true" data-why="Dein Schild ist schon aktiv."':sd.n>=6?"":`class="off" aria-disabled="true" data-why="Noch ${6-sd.n} ✦ sammeln: Jede richtige Antwort gibt 1 ✦."`}>${sd.sh?"🛡<span class=\"lg\"> aktiv</span><span class=\"sm\">✓</span>":"🛡<span class=\"lg\"> Schild</span> 6<span class=\"lg\">✦</span>"}</button>`}
   function target(st,s){const pr=st.prog[s.r]||{};const mine=(pr[me]||{p:0}).p;const ahead=st.joins.filter(n=>n!==me&&(pr[n]||{p:0}).p>mine).sort((x,y)=>(pr[x]||{p:0}).p-(pr[y]||{p:0}).p);
-    for(const n of ahead){const f=attackFree(st,s.r,n);if(f.prot==0&&!f.hit)return n}return ahead[0]||null}
+    for(const n of ahead){const f=attackFree(st,s.r,n);if(f.prot==0&&!f.hit)return n}if(ahead.length)return ahead[0];
+    const behind=st.joins.filter(n=>n!==me&&(pr[n]||{p:0}).p<=mine).sort((x,y)=>(pr[y]||{p:0}).p-(pr[x]||{p:0}).p);for(const n of behind){const f=attackFree(st,s.r,n);if(f.prot==0&&!f.hit)return n}return behind[0]||null}
+  function isDown(st,s,tg){const pr=st.prog[s.r]||{};return tg&&(pr[tg]||{p:0}).p<=(pr[me]||{p:0}).p}
   function pirTarget(st,s){const pr=st.prog[s.r]||{};const mine=(pr[me]||{p:0}).p;const ahead=st.joins.filter(n=>n!==me&&(pr[n]||{p:0}).p>mine).sort((x,y)=>(pr[x]||{p:0}).p-(pr[y]||{p:0}).p);return ahead[0]||null}
   function drawShop(){const e=$("shop");if(e){const h=shopHTML();if(e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h}}}
   app.addEventListener("click",async ev=>{const b=ev.target.closest&&ev.target.closest("[data-buy]");if(!b||b.disabled)return;if(b.dataset.why){tip(b.dataset.why);return}const st=lastSt,s=st&&st.start;if(!s)return;const k=+b.dataset.buy;
     if(k==2){if(sd.n>=6&&!sd.sh){sd.n-=6;sd.sh=1;saveSd();toast("🛡 Schild aktiv","var(--cyan)")}drawShop();return}
-    const tg=k==20?pirTarget(st,s):target(st,s);if(!tg)return;const gift=k==1&&sd.free>0;const cost=gift?0:k==20?5:8;if(sd.n<cost)return;sd.n-=cost;if(gift)sd.free--;saveSd();b.disabled=true;
-    const a=k==20?20:FXT[Math.floor(Math.random()*FXT.length)];const id=await send(c,{a,o:tg,w:me,r:s.r},2);
-    if(typeof id=="string"){mySent.push({id,cost,a,tg,gift});toast(a==20?"🏴‍☠️ Pirat unterwegs …":"📡 Störsender an "+tg,"#B9AEFF")}else{sd.n+=cost;if(gift)sd.free=(sd.free||0)+1;saveSd()}drawShop()});
+    const tg=k==20?pirTarget(st,s):target(st,s);if(!tg)return;const gift=k==1&&sd.free>0;const down=k==1&&isDown(st,s,tg);const cost=gift?0:k==20?5:down?14:8;if(sd.n<cost)return;sd.n-=cost;if(gift)sd.free--;saveSd();b.disabled=true;const boom=down&&Math.random()<.3;
+    const a=k==20?20:FXT[Math.floor(Math.random()*FXT.length)];const id=await send(c,{a,o:boom?me:tg,w:me,r:s.r},2);
+    if(typeof id=="string"){mySent.push({id,cost,a,tg,gift});if(boom)tip("🪃 Bumerang! Wer von vorne stört, riskiert, dass die Störung zurückkommt.");else toast(a==20?"🏴‍☠️ Pirat unterwegs …":"📡 Störsender an "+tg,"#B9AEFF")}else{sd.n+=cost;if(gift)sd.free=(sd.free||0)+1;saveSd()}drawShop()});
   const loot=new Set(LS.get(KH+"-l",[]));
   function handleAtk(st){for(const x of mySent.splice(0)){const ok=st.atk.find(a=>a.id===x.id);if(ok){}else if(R.m[x.id]){sd.n+=x.cost;if(x.gift)sd.free=(sd.free||0)+1;saveSd();toast("Zu spät – jemand anderes war schneller. ✦ zurück","var(--mut)")}else mySent.push(x)}
     for(const a of st.atk){if(a.w===me&&a.a===20&&(a.loot!=null||a.b)&&!loot.has(a.id)){loot.add(a.id);LS.set(KH+"-l",[...loot].slice(-50));if(a.b)toast("🛡 Das Schild hat deinen Piraten abgewehrt","var(--mut)");else{sd.n+=a.loot;saveSd();toast("🏴‍☠️ Beute: +"+a.loot+" ✦","var(--gold)")}drawShop()}}
     for(const a of st.atk){if(a.o!==me||seenA.has(a.id))continue;seenA.add(a.id);LS.set(KH,[...seenA].slice(-50));if(now()-a.t>15000||!cur)continue;
+      if(a.w===me&&a.a!==20){toast("🪃 Bumerang!","var(--or)");cur.fx(a.a,"🪃 Bumerang");continue}
       if(sd.sh&&a.w!==""){sd.sh=0;saveSd();send(c,{q:1,o:me,r:a.r},2);fxBanner(a.a,fromLabel(a.w),1);toast("🛡 Abgewehrt!","var(--cyan)");continue}
       if(a.a===20){const lost=Math.min(4,sd.n);sd.n-=lost;saveSd();send(c,{q:1,o:me,r:a.r,k:lost},3);toast("🏴‍☠️ Ein Pirat hat "+lost+" ✦ mitgenommen","var(--or)");continue}
       sd.n+=2;saveSd();cur.fx(a.a,fromLabel(a.w));setTimeout(()=>toast("Trostpreis: +2 ✦","#B9AEFF"),2700)}}
@@ -3192,7 +3195,7 @@ function beamer(g){try{history.replaceState(null,"","#lehrer")}catch(e){}const c
     g.r=r;g.rt=Date.now();save();shownR=null;view="round";built=null;draw()}
   let built=null,lrOrd=null,ROWH=0,rnd=null,seenB=new Set();const bmQ=[];function bmNext(){const h=bmQ.shift();if(!h){bmQ.busy=false;return}bmQ.busy=true;const d=document.createElement("div");d.className="bmfx";d.innerHTML=h;document.body.appendChild(d);setTimeout(()=>{d.remove();bmNext()},bmQ.length?2600:4500)}
   function bmFx(s,r,sr){for(const a of s.atk){if(a.r!==r||seenB.has(a.id))continue;seenB.add(a.id);if(now()-a.t>20000)continue;
-      bmQ.push(`${FX[a.a].i} ${esc(a.w===""?"Herr Andreani":a.w==="*"?"Zufall":a.w)} → ${esc(a.o)}: ${FX[a.a].n}`);if(!bmQ.busy)bmNext()}
+      bmQ.push(a.w===a.o?`🪃 Bumerang! ${esc(a.o)} trifft sich selbst: ${FX[a.a].n}`:`${FX[a.a].i} ${esc(a.w===""?"Herr Andreani":a.w==="*"?"Zufall":a.w)} → ${esc(a.o)}: ${FX[a.a].n}`);if(!bmQ.busy)bmNext()}
     if(sr.u&&R&&(!rnd||rnd.r!==r)){const T=sr.E-sr.T1,N=Math.max(1,Math.min(6,Math.round(T/90000)));rnd={r,ts:Array.from({length:N},(_,i)=>sr.T1+T*(.12+.76*(i+.5)/N+(Math.random()-.5)*.08))}}
     const rDone=sr.u&&R&&rnd&&rnd.r===r?s.atk.filter(a=>a.r===r&&a.w==="*").length+(rnd.pend||0):0;
     if(sr.u&&R&&rnd&&rnd.r===r&&rDone<rnd.ts.length&&now()>rnd.ts[rDone]&&now()<sr.E-12000){rnd.pend=(rnd.pend||0)+1;setTimeout(()=>{if(rnd)rnd.pend=Math.max(0,(rnd.pend||0)-1)},6000);{const pr=s.prog[r]||{};
