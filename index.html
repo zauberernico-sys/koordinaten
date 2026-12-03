@@ -130,7 +130,7 @@ svg .cname{fill:#CFE3D8;font-family:"Atkinson Hyperlegible",Arial,sans-serif;fon
 .dq-mapc .stage{width:100%}.dq .reveal{fill:#3DDC8440!important;stroke:#3DDC84!important;stroke-width:1.8!important;opacity:1!important}.dearth .reveal{stroke-width:4!important}.dq-mapc .mapbox{overflow-x:auto!important}.dq-mapc .mapbox svg{width:100%;height:auto;max-height:calc(100vh - 300px)}@media (max-width:760px){.dq-mapc .mapbox svg{width:auto!important;height:min(52vh,430px)!important;max-height:none}}
 .hwc{padding:12px 20px;text-align:center}.hwcode{font:700 clamp(30px,6vw,44px) var(--fd);letter-spacing:.08em;color:var(--gold);user-select:all}
 .tbl tr.me td{color:var(--gold)}.tbl tr.me{background:#2A241066}
-.tools{position:fixed;right:16px;bottom:14px;display:flex;gap:8px;z-index:5}.tools .ghost{min-height:44px;font-size:15px;padding:6px 14px}
+.tools{position:fixed;right:16px;bottom:14px;display:flex;gap:8px;z-index:5}.musb{position:fixed;right:16px;top:12px;display:flex;gap:8px;align-items:center;z-index:6}.musb .ghost{min-height:44px;font-size:15px;padding:6px 14px;opacity:.75}.musb .ghost:hover{opacity:1}.musb input{width:110px;accent-color:#FFB627}.tools .ghost{min-height:44px;font-size:15px;padding:6px 14px}
 .knr{display:flex;gap:16px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}.knn{font:700 clamp(28px,4vh,44px) var(--fd);color:var(--or);min-width:70px}.knq{font:700 clamp(20px,2.8vh,30px) var(--fb)}.kna{font:600 clamp(18px,2.4vh,26px) var(--fb);color:var(--ok);margin-top:4px}
 .fxsw.ast.on{border-color:#FF7A3D;background:#3A1A0E;color:#FFD3B8}
 .astsc{position:relative;height:84vh;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 15% 80%,#123257,#07101F 60%)}.astsc .stars{position:absolute;inset:0}
@@ -3323,12 +3323,50 @@ function hwKid(c){stopAll();let view="home",me=LS.get("kd-hwme-"+c,null);const t
     document.addEventListener("click",function hx(e){if(e.target&&e.target.id=="bX"){if(h)h.abort();view="home";draw();document.removeEventListener("click",hx)}})}
   draw()}
 
+/* Beamer-Musik: selbst erzeugt (WebAudio), keine Dateien, keine Lizenzen. Modi: lobby, round, final, boss, res */
+const MUS=(()=>{let ac=null,out=null,dly=null,on=!!LS.get("kd-mus",0),mode=null,want=null,song=null,next=0,step=0,tm=null,nb=null,vol=LS.get("kd-musv",.5);
+const N=m=>440*Math.pow(2,(m-69)/12);
+const SONGS={
+ lobby:{bpm:92,root:45,prog:[[0,3,7],[-4,0,3],[-9,-5,-2],[-2,2,5]],kick:[0,8],snare:[],hat:[4,12],hv:.25,bass:[0,10],arp:"tri8",pad:1,lead:null},
+ round:{bpm:124,root:45,prog:[[0,3,7],[-4,0,3],[-9,-5,-2],[-2,2,5]],kick:[0,4,8,12],snare:[4,12],hat:[2,6,10,14],hv:.5,bass:"8",arp:"sq16",pad:0,
+   lead:[12,null,15,null,19,null,17,15,null,12,null,10,12,null,null,null, 12,null,15,null,19,null,22,null,24,null,22,19,17,null,15,null]},
+ final:{bpm:140,root:47,prog:[[0,3,7],[-4,0,3],[-9,-5,-2],[-2,2,5]],kick:[0,4,8,12],snare:[4,12],hat:[1,2,3,5,6,7,9,10,11,13,14,15],hv:.35,bass:"8",arp:"sq16h",pad:0,roll:1,
+   lead:[24,null,22,24,null,27,null,24,22,null,19,null,22,null,24,null]},
+ boss:{bpm:108,root:38,prog:[[0,3,7],[-4,0,3],[-7,-3,0],[-5,-1,2]],kick:[0,3,8,11],snare:[4,12],hat:[2,6,10,14],hv:.4,bass:"16",arp:null,pad:1,tom:1,
+   lead:[12,null,null,null,13,null,null,null,12,null,null,null,10,null,7,null]},
+ res:{bpm:104,root:48,prog:[[0,4,7],[-5,-1,2],[-3,0,4],[-7,-3,0]],kick:[0,8],snare:[12],hat:[4,12],hv:.3,bass:[0,6,8],arp:"tri8",pad:1,
+   lead:[19,null,null,17,19,null,24,null,23,null,19,null,17,null,16,null]}};
+function init(){if(ac)return;ac=new (window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.gain.value=0;out.connect(ac.destination);
+ dly=ac.createDelay();dly.delayTime.value=.33;const fb=ac.createGain();fb.gain.value=.32;const dg=ac.createGain();dg.gain.value=.35;dly.connect(fb);fb.connect(dly);dly.connect(dg);dg.connect(out);
+ nb=ac.createBuffer(1,ac.sampleRate*.5,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+function env(g,t,a,v,dec){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+dec)}
+function osc(type,f,t,dur,v,dest,fc){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;let n=o;if(fc){const fl=ac.createBiquadFilter();fl.type="lowpass";fl.frequency.value=fc;fl.Q.value=3;o.connect(fl);n=fl}n.connect(g);g.connect(dest||out);env(g,t,.005,v,dur);o.start(t);o.stop(t+dur+.05);return o}
+function kick(t,v=1){const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(42,t+.13);o.connect(g);g.connect(out);env(g,t,.002,.9*v,.22);o.start(t);o.stop(t+.3)}
+function noise(t,dur,v,type,f){const s=ac.createBufferSource(),fl=ac.createBiquadFilter(),g=ac.createGain();s.buffer=nb;fl.type=type;fl.frequency.value=f;s.connect(fl);fl.connect(g);g.connect(out);env(g,t,.002,v,dur);s.start(t);s.stop(t+dur+.05)}
+function snare(t,v=1){noise(t,.14,.35*v,"bandpass",1900);osc("triangle",190,t,.08,.25*v)}
+function hat(t,v){noise(t,.035,.16*v,"highpass",7500)}
+function tom(t,f){const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.55,t+.2);o.connect(g);g.connect(out);env(g,t,.003,.45,.25);o.start(t);o.stop(t+.3)}
+function play(S,st,t){const b=Math.floor(st/16)%S.prog.length,i=st%16,ch=S.prog[b],R=S.root,sx=60/S.bpm/4;
+ if(S.kick.includes(i))kick(t);if(S.snare.includes(i))snare(t);if(S.hat.includes(i))hat(t,S.hv*(i%4==2?1.2:.8));
+ if(S.roll&&b==S.prog.length-1&&i>=12)snare(t,.5+.12*(i-12));
+ if(S.tom&&b==S.prog.length-1&&(i==13||i==14||i==15))tom(t,[0,0,0,0,0,0,0,0,0,0,0,0,0,180,140,110][i]);
+ const bn=R+ch[0];if(S.bass==="8"){if(i%2==0)osc("sawtooth",N(bn-12+(i%8==6?12:0)),t,sx*1.6,.22,out,520)}else if(S.bass==="16"){osc("sawtooth",N(bn-12),t,sx*.8,.2,out,380)}else if(S.bass&&S.bass.includes(i))osc("sawtooth",N(bn-12),t,sx*(i==0?7:3),.2,out,420);
+ if(S.arp){const tones=[ch[0],ch[1],ch[2],ch[0]+12,ch[1]+12,ch[2]+12];if(S.arp=="tri8"&&i%2==0){const k=[0,1,2,3,4,3,2,1][i/2];osc("triangle",N(R+12+tones[k]),t,sx*2,.09,dly);osc("triangle",N(R+12+tones[k]),t,sx*2,.07)}
+  else if(S.arp.startsWith("sq16")){const k=[0,1,2,3,2,1,2,3][i%8]+(S.arp=="sq16h"?2:0);osc("square",N(R+12+tones[Math.min(5,k)]),t,sx*.9,.045,out,2400)}}
+ if(S.pad&&i==0)for(const n of ch)for(const dt of[-6,6]){const o=ac.createOscillator(),g=ac.createGain(),fl=ac.createBiquadFilter();o.type="sawtooth";o.frequency.value=N(R+12+n);o.detune.value=dt;fl.type="lowpass";fl.frequency.value=900;o.connect(fl);fl.connect(g);g.connect(out);const L=sx*16;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.025,t+L*.3);g.gain.linearRampToValueAtTime(0,t+L);o.start(t);o.stop(t+L+.05)}
+ if(S.lead&&(S.bpm>130||Math.floor(st/64)%2==1||S===SONGS.res)){const L=S.lead[st%S.lead.length];if(L!=null){osc("square",N(R+L),t,sx*1.8,.05,out,3000);osc("square",N(R+L),t,sx*1.8,.03,dly,2000)}}}
+function tick(){if(!ac)return;if(want!==mode&&(step%16==0||!song||!want)){mode=want;song=want?SONGS[want]:null;step=0;if(next<ac.currentTime)next=ac.currentTime+.05}
+ if(!song){next=ac.currentTime+.05;return}while(next<ac.currentTime+.15){play(song,step,next);next+=60/song.bpm/4;step++;if(want!==mode&&step%16==0)break}}
+function apply(){if(!ac)return;out.gain.cancelScheduledValues(ac.currentTime);out.gain.linearRampToValueAtTime(on?vol*.7:0,ac.currentTime+.4);if(on&&!tm)tm=setInterval(tick,25);if(!on&&tm){setTimeout(()=>{if(!on){clearInterval(tm);tm=null;mode=null;song=null}},500)}}
+return{get on(){return on},set(m){want=m},toggle(){on=!on;LS.set("kd-mus",on?1:0);init();if(ac.state=="suspended")ac.resume();apply();return on},
+ vol(v){vol=v;LS.set("kd-musv",v);apply()},get v(){return vol},stop(){want=null}};})();
+
 function home(){stopAll();try{if(location.hash)history.replaceState(null,"",location.pathname+location.search)}catch(e){}app.innerHTML=`<div class="center"><div class="kick">Mission Control · Planet Erde</div><div class="logo"><h1>Koordinaten-<span>Duell</span></h1></div>
   <div class="sub">Finde Punkte auf der Erde. Schneller als die anderen.</div>
   <div class="row" style="margin-top:10px"><button class="big" id="bJ">Mitspielen</button><button class="big cy" id="bS">Allein üben</button></div>
   <div class="row" style="margin-top:28px"><button class="ghost" id="bL">Lehrperson</button><button class="ghost" id="bHw">🔎 Hausaufgaben-Code prüfen</button></div></div>${FOOT}`;
   $("bJ").onclick=joinCode;$("bS").onclick=soloPick;$("bL").onclick=pinScreen;$("bHw").onclick=hwCheck}
-let ROOM=null,kidTimer=null;function stopAll(){if(ROOM){ROOM.stop();ROOM=null}clearInterval(kidTimer);clearInterval(bmTimer)}
+let ROOM=null,kidTimer=null;function stopAll(){if(ROOM){ROOM.stop();ROOM=null}clearInterval(kidTimer);clearInterval(bmTimer);clearInterval(musT);musT=null;if(typeof MUS!="undefined")MUS.stop();const mb=document.getElementById("musb");if(mb)mb.remove()}let musT=null;
 /* ---------- Kind: beitreten ---------- */
 function joinCode(pre){stopAll();app.innerHTML=`<div class="center"><div class="kick">Schritt 1 von 2</div><h2 style="font-size:34px">Spielnummer</h2><div class="sub">Sie steht gross am Beamer.</div>
   <input id="code" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000" value="${pre&&typeof pre=="string"?pre:""}"><div class="err" id="er"></div>
@@ -3457,6 +3495,9 @@ function beamer(g){try{history.replaceState(null,"","#lehrer")}catch(e){}const c
   const R=g.live?new Room(c,()=>draw()):null;ROOM=R;
   const st=()=>R?state(R.list()):{host:null,joins:[],start:null,starts:{},ends:{},prog:{},res:{}};
   let offR=g.offR||0,resDrawn=null,fresh=true,resN=-1;const seen=new Set();
+  {const mb=document.createElement("div");mb.id="musb";mb.className="musb";const paint=()=>{mb.innerHTML=`<button class="ghost" id="musT" title="Musik am Beamer ein/aus">${MUS.on?"🎵 Musik an":"🔇 Musik aus"}</button>${MUS.on?`<input type="range" id="musV" min="0.1" max="1" step="0.05" value="${MUS.v}" aria-label="Lautstärke Musik">`:""}`;mb.querySelector("#musT").onclick=()=>{MUS.toggle();paint()};const v=mb.querySelector("#musV");if(v)v.oninput=()=>MUS.vol(+v.value)};paint();document.body.appendChild(mb);
+   const mode=()=>{const s=st(),r=curRound(s),sr=s.starts[r];if(view=="round"){const T1=sr?sr.T1:g.rt+CD,E=sr?sr.E:g.rt+CD+g.d*60000;if(sr&&s.ends[r])return"res";if(now()<T1)return null;if(sr&&sr.b)return"boss";return E-now()<30000?"final":"round"}return view=="res"?"res":"lobby"};
+   MUS.set(mode());musT=setInterval(()=>{try{MUS.set(mode())}catch(e){}},700)}
   function curRound(s){let m=g.r||0;if(s&&s.starts)for(const k in s.starts)m=Math.max(m,+k);if(m!==(g.r||0)){g.r=m;save()}return m}
   function draw(){if(ending)return;const s=st();const r=curRound(s);
     if(R&&s.starts[r]&&!s.ends[r]&&view!="round"&&shownR!=r)view="round";
