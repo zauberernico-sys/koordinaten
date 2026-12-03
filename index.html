@@ -111,7 +111,7 @@ svg .cname{fill:#CFE3D8;font-family:"Atkinson Hyperlegible",Arial,sans-serif;fon
 .rules{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.rules span{background:var(--card,#13243F);border:1px solid #24406A;border-radius:10px;padding:6px 10px;font-size:15px}.rules b{color:var(--gold)}
 .fb{position:relative}.fb .lk{color:var(--gold);white-space:nowrap}.lockbar{position:absolute;left:15%;right:15%;bottom:-6px;display:block;font:700 15px var(--fd);letter-spacing:.04em;color:var(--gold)}.lockbar i{display:block;height:7px;border-radius:4px;background:var(--gold);transform-origin:left;animation:lockd linear forwards}@keyframes lockd{from{transform:scaleX(1)}to{transform:scaleX(0)}}#app.locked .opts button:not(.hint):not(.ok),#app.locked .confirm{opacity:.45;filter:grayscale(.6);pointer-events:none}#app.locked .opts button.hint{pointer-events:none}#app.locked #map{pointer-events:none;cursor:not-allowed}@media (prefers-reduced-motion:reduce){.lockbar i{animation:none;opacity:.6}}
 .mspick{display:flex;flex-direction:column;gap:8px;width:100%}.mskick{font:700 13px var(--fd);letter-spacing:.14em;color:var(--gold);text-transform:uppercase}.msg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.mchip{min-height:48px;font:700 16px var(--fd);border-radius:12px;padding:8px 10px;border:2px solid var(--line);background:#0A1628;color:var(--mut);text-align:left}.mchip.on{border-color:var(--gold);background:#2A2410;color:var(--ink)}.mchip.q{border-color:var(--cy,#5BD6FF);color:#5BD6FF;text-align:center}.mscount{font-size:15px;color:var(--mut)}.dur.step{display:flex;align-items:center;gap:10px;width:100%}.dur.step button{min-width:64px;min-height:52px;font-size:26px;padding:0}.dur.step .dv{flex:1;text-align:center;font:700 26px var(--fd);color:var(--gold)}.msum{width:100%;min-height:44px;font:700 16px var(--fd);text-align:left;color:var(--gold);border-color:var(--gold)}
+.mchip{min-height:48px;font:700 16px var(--fd);border-radius:12px;padding:8px 10px;border:2px solid var(--line);background:#0A1628;color:var(--mut);text-align:left}.mchip.on{border-color:var(--gold);background:#2A2410;color:var(--ink)}.mchip.q{border-color:var(--cy,#5BD6FF);color:#5BD6FF;text-align:center}.mscount{font-size:15px;color:var(--mut)}.mtabs{display:flex;gap:8px;flex-wrap:wrap}.mtab{flex:1 1 180px;text-align:center;font-size:18px}.dur.step{display:flex;align-items:center;gap:10px;width:100%}.dur.step button{min-width:64px;min-height:52px;font-size:26px;padding:0}.dur.step .dv{flex:1;text-align:center;font:700 26px var(--fd);color:var(--gold)}.msum{width:100%;min-height:44px;font:700 16px var(--fd);text-align:left;color:var(--gold);border-color:var(--gold)}
 .dq{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;max-width:760px;margin:0 auto}.prompt .q.dq-q{margin:0 auto;text-align:center;font-size:clamp(21px,2.8vw,30px);color:var(--ink);line-height:1.25;max-width:900px}.lsp{display:inline-block;margin-left:6px;color:#5BD6FF;font-size:.9em;white-space:nowrap}
 .dsub{color:var(--mut);font-size:16px;text-align:center}
 .dmc{width:100%}.dmc button{font-family:var(--fb);font-size:clamp(18px,2.2vw,22px);text-align:left;justify-content:flex-start}
@@ -2545,7 +2545,7 @@ function hash(s){let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h
 function rng(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}
 const pick=(R,a)=>a[Math.floor(R()*a.length)];
 function shuf(R,a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-const LV=[{n:"Start",d:"Gradnetz 30°"},{n:"Mittel",d:"Gradnetz 10°"},{n:"Profi",d:"Minuten und Fehler"},{n:"Dossier",d:"Missionen"}];
+const LV=[{n:"Start",d:"Gradnetz 30°"},{n:"Mittel",d:"Gradnetz 10°"},{n:"Profi",d:"Minuten und Fehler"},{n:"Dossier",d:"Fragen zum Thema"}];
 const NT=8,CD=2400,DUR=[2,3,4,5];
 /* ---------- Koordinaten ---------- */
 function fd(v,m,p,n){if(v==0&&!m)return"0°";if(Math.abs(v)==180&&!m)return"180°";const a=Math.abs(v);return a+"°"+(m!=null?" "+String(m).padStart(2,"0")+"′":"")+" "+(v>0||(v==0&&m)?p:n)}
@@ -2657,7 +2657,7 @@ const okN=n=>NAMERX.test(n);
 function state(list){let host=null;for(const o of list)if(o.h==1&&o.r==null){host=o;break}const T0=host?host.t-60000:0;const L=list.filter(o=>o.t>=T0);
   const joins=[],js=new Set(),jid={};let start=null,exp=1,over=false;const starts={},ends={},prog={},res={},miss={};
   for(const o of L){if(typeof o.j=="string"){const n=cleanN(o.j);if(okN(n)&&!js.has(n)){js.add(n);joins.push(n);jid[n]=o.id}}
-    if(o.s==1&&Number.isInteger(o.r)&&o.r>=exp&&o.r<100&&o.x===o.c*100+o.r){const d=Number.isInteger(o.k)&&o.k>=1&&o.k<=15?o.k:3;starts[o.r]={r:o.r,v:[0,1,2,3].includes(o.v)?o.v:0,m:Number.isInteger(o.m)&&o.m>0&&o.m<1024?o.m:MS_MC1,x:o.x|0,t:o.t,d,T1:o.t+CD,E:o.t+CD+d*60000,u:o.u===1&&o.b!==1,b:o.b===1?1:0,hp:o.b===1&&Number.isInteger(o.z)&&o.z>0?o.z:0};start=starts[o.r];exp=o.r+1}
+    if(o.s==1&&Number.isInteger(o.r)&&o.r>=exp&&o.r<100&&o.x===o.c*100+o.r){const d=Number.isInteger(o.k)&&o.k>=1&&o.k<=15?o.k:3;starts[o.r]={r:o.r,v:[0,1,2,3].includes(o.v)?o.v:0,m:msOk(o.m)?o.m:MS_MC1,x:o.x|0,t:o.t,d,T1:o.t+CD,E:o.t+CD+d*60000,u:o.u===1&&o.b!==1,b:o.b===1?1:0,hp:o.b===1&&Number.isInteger(o.z)&&o.z>0?o.z:0};start=starts[o.r];exp=o.r+1}
     if(Number.isInteger(o.i)&&Number.isInteger(o.r)&&starts[o.r]&&o.i>=0&&o.i<1000){(miss[o.r]=miss[o.r]||{});const w=typeof o.o=="string"?o.o:o.id;(miss[o.r][o.i]=miss[o.r][o.i]||new Set()).add(w)}
     if(o.h==1&&Number.isInteger(o.r)){if(o.r===0)over=true;else if(starts[o.r])ends[o.r]=o.t}
     if(typeof o.g=="string"&&Number.isInteger(o.r)){const n=cleanN(o.g);if(okN(n)){(prog[o.r]=prog[o.r]||{});{const q=prog[o.r][n]||{k:0,p:0};if((o.k|0)>=q.k)prog[o.r][n]={k:Math.min(99,o.k|0),p:Math.max(0,Math.min(100*(o.k|0),o.p|0))}}}}
@@ -2830,6 +2830,184 @@ const FRAGEN=[
 {t:"pair",m:"m12",s:40,q:"Verbinde.",p:[["MEZ","Zeit in der Schweiz"],["UTC","Weltzeit in Greenwich"],["Datumsgrenze","im Pazifik, nahe 180°"]]}
 ];
 
+/* Fragenpaket «Das Logbuch» (Entdeckungen und Kolonialismus) – alles aus dem Dossier (Lösungsfassung, Stand 17.11.2026) belegt.
+   m = Station (s1–s9), s = Dossierseite. mapc mit hide:1 = Kontinent/Ozean wird gefragt, nicht angezeigt. */
+const LB_ST=[
+ {k:"s1",n:"1 Lissabon"},{k:"s2",n:"2 Nürnberg"},{k:"s3",n:"3 Palos"},{k:"s4",n:"4 Sevilla"},{k:"s5",n:"5 Guanahani"},
+ {k:"s6",n:"6 Tenochtitlán"},{k:"s7",n:"7 Cajamarca"},{k:"s8",n:"8 Hispaniola"},{k:"s9",n:"9 Basel"}];
+const LB_LK=["s1","s2","s3","s4"];
+const LB_FRAGEN=[
+/* ---------- Station 1 · Lissabon (S. 3–5) ---------- */
+{t:"pair",m:"s1",s:3,q:"Woher kommen die Gewürze? Verbinde.",p:[["Pfeffer","Indien"],["Zimt","Sri Lanka"],["Nelken","Molukken"]]},
+{t:"ord",m:"s1",s:3,q:"Der Weg des Pfeffers: Tippe von Indien bis Europa.",items:["Indien","Rotes Meer","Alexandria","Venedig","Europa"]},
+{t:"mc",m:"s1",s:3,q:"Warum war Pfeffer in Europa so teuer?",o:["Viele Zwischenhändler verdienten mit","Er wuchs nur alle paar Jahre einmal","Der König von Portugal verbot den Handel","Er verdarb unterwegs fast immer"],a:0},
+{t:"mc",m:"s1",s:3,q:"Pfeffer kostete in Europa …",o:["mehr als zehnmal so viel","genau gleich viel wie in Indien","nur halb so viel wie in Indien","etwa doppelt so viel"],a:0},
+{t:"mc",m:"s1",s:4,q:"Was gelang Bartolomeu Dias im Jahr 1488?",o:["Er umsegelte die Südspitze Afrikas","Er erreichte als Erster Indien","Er landete auf einer Insel in Amerika","Er fuhr als Erster um die Welt"],a:0},
+{t:"mc",m:"s1",s:5,q:"Warum suchte Portugal einen eigenen Seeweg nach Indien?",o:["Um ohne Zwischenhändler zu handeln","Um in Portugal selbst Pfeffer anzubauen","Um Kolumbus zu überholen","Um die Stadt Venedig zu erobern"],a:0},
+{t:"mc",m:"s1",s:3,q:"Wer wollte schon 1484 für den König von Portugal nach Westen segeln?",o:["Kolumbus","Dias","da Gama","Magellan"],a:0},
+{t:"mc",m:"s1",s:3,q:"Warum lehnten die Gelehrten des Königs Kolumbus ab?",o:["Sie hielten die Erde für viel grösser","Sie hielten die Erde für eine Scheibe","Sie fürchteten Seeungeheuer im Westen","Sie wollten lieber nach Norden fahren"],a:0},
+{t:"mc",m:"s1",s:3,q:"Was brachten die Portugiesen aus Westafrika nach Lissabon?",o:["Gold und Elfenbein","Pfeffer und Zimt","Kartoffeln und Mais","Seide und Porzellan"],a:0},
+{t:"mc",m:"s1",s:5,q:"Was gehörte von Anfang an zum Handel mit Westafrika?",o:["Die Versklavung von Menschen","Der Handel mit Kartoffeln","Der Bau von Kirchen in Indien","Die Suche nach Amerika"],a:0},
+{t:"err",m:"s1",s:3,w:"Kaufleute aus Genua verkaufen den Pfeffer in ganz Europa .",bad:"Genua",fix:"Venedig"},
+{t:"err",m:"s1",s:3,w:"1488 umsegelt Kolumbus die Südspitze Afrikas .",bad:"Kolumbus",fix:"Dias"},
+{t:"pair",m:"s1",s:3,q:"Verbinde Wort und Erklärung.",p:[["Zwischenhändler","kauft ein und verkauft teurer"],["Molukken","die «Gewürzinseln»"],["Elfenbein","Stosszähne von Elefanten"]]},
+{t:"mapc",m:"s1",s:3,q:"Woher kommt der Pfeffer? Tippe auf den Kontinent.",c:"Asien",hide:1},
+{t:"mapc",m:"s1",s:3,q:"Um welchen Kontinent wollte Portugal herumsegeln? Tippe ihn an.",c:"Afrika",hide:1},
+/* ---------- Station 2 · Nürnberg (S. 6–8) ---------- */
+{t:"ord",m:"s2",s:7,q:"Ordne die Weltbilder von alt nach neu.",items:["Erdscheibe","Kugel mit Gradnetz","Radkarte","Erdapfel"]},
+{t:"pair",m:"s2",s:6,q:"Wer stellte sich die Erde wie vor?",p:[["Hekataios","Scheibe, vom Okeanos umflossen"],["Ptolemäus","Kugel mit Gradnetz"],["Behaim","Erdapfel, ein Globus"]]},
+{t:"mc",m:"s2",s:8,q:"«Im Mittelalter hielt man die Erde für eine Scheibe.» Stimmt das?",o:["Nein, die Gelehrten wussten: Kugel","Ja, alle Menschen im Mittelalter glaubten das","Ja, erst Kolumbus bewies die Kugelform","Nein, man hielt sie für einen Würfel"],a:0},
+{t:"mc",m:"s2",s:8,q:"Wann wurde die Geschichte von der «Erdscheibe im Mittelalter» verbreitet?",o:["um 1830","um 1300","um 500 v. Chr.","im Jahr 1492"],a:0},
+{t:"mc",m:"s2",s:6,q:"Was will eine Radkarte wie die Ebstorfer Weltkarte zeigen?",o:["Den Glauben und die Geschichte","Den kürzesten Seeweg nach Indien","Alle wichtigen Häfen am Mittelmeer","Die genaue Grösse der Erde"],a:0},
+{t:"err",m:"s2",s:6,w:"Auf der Ebstorfer Weltkarte liegt Rom in der Mitte .",bad:"Rom",fix:"Jerusalem"},
+{t:"err",m:"s2",s:6,w:"Auf der Radkarte ist Norden oben .",bad:"Norden",fix:"Osten"},
+{t:"err",m:"s2",s:6,w:"Ptolemäus hielt die Erde für grösser , als sie ist .",bad:"grösser",fix:"kleiner"},
+{t:"mc",m:"s2",s:7,q:"Warum sieht der Weg nach Westen auf Behaims Globus so kurz aus?",o:["Er macht die Erde zu klein wie Ptolemäus","Er kannte Amerika und liess es weg","Er zeichnete den Weg absichtlich falsch","Der Globus wurde später beschädigt"],a:0},
+{t:"mc",m:"s2",s:6,q:"Welcher Erdteil fehlt auf dem Erdapfel?",o:["Amerika","Afrika","Asien","Europa"],a:0},
+{t:"mc",m:"s2",s:6,q:"Wie nannte Martin Behaim seinen Globus?",o:["Erdapfel","Erdkugel","Weltei","Radkarte"],a:0},
+{t:"mc",m:"s2",s:6,q:"Wo liess Martin Behaim 1492 seinen Globus bauen?",o:["Nürnberg","Lissabon","Basel","Venedig"],a:0},
+{t:"est",m:"s2",s:6,q:"Für wie viele Orte schrieb Ptolemäus auf, wo sie liegen?",v:6000,min:0,max:20000,step:500,unit:"Orte",tol:1000},
+{t:"mc",m:"s2",s:8,q:"Wer hatte am Ende recht mit der Grösse der Erde?",o:["die Gelehrten in Lissabon","Christoph Kolumbus","Martin Behaim in Nürnberg","Ptolemäus"],a:0},
+{t:"pair",m:"s2",s:6,q:"Verbinde Wort und Erklärung.",p:[["Okeanos","Weltmeer um die Erdscheibe"],["Gradnetz","zwei Zahlen legen jeden Ort fest"],["Erdteil","anderes Wort für Kontinent"]]},
+{t:"mc",m:"s2",s:8,q:"Wer behauptete rund 50 Jahre später: Die Sonne steht in der Mitte?",o:["Kopernikus","Behaim","Ptolemäus","Hekataios"],a:0},
+/* ---------- Station 3 · Palos (S. 9–11) ---------- */
+{t:"mc",m:"s3",s:9,q:"Wann legte Kolumbus in Palos ab?",o:["3. August 1492","12. Oktober 1492","2. Mai 1490","8. September 1522"],a:0},
+{t:"mc",m:"s3",s:9,q:"In wessen Auftrag fuhr Kolumbus?",o:["Isabella und Ferdinand von Spanien","der König von Portugal in Lissabon","die Kaufleute aus Venedig","Martin Behaim aus Nürnberg"],a:0},
+{t:"mc",m:"s3",s:9,q:"Woher stammte Kolumbus?",o:["aus Genua","aus Palos","aus Lissabon","aus Sevilla"],a:0},
+{t:"est",m:"s3",s:9,q:"Mit wie vielen Schiffen fuhr Kolumbus los?",v:3,min:0,max:10,step:1,unit:"Schiffe",tol:0},
+{t:"est",m:"s3",s:9,q:"Mit wie vielen Mann fuhr Kolumbus los (ca.)?",v:90,min:0,max:400,step:10,unit:"Mann",tol:10},
+{t:"pair",m:"s3",s:9,q:"Wozu diente das Gerät?",p:[["Kompass","zeigt die Himmelsrichtung"],["Sanduhr","misst die Zeit"],["Lot","misst die Wassertiefe"]]},
+{t:"pair",m:"s3",s:9,q:"Wozu diente das Gerät?",p:[["Astrolabium","misst die Höhe von Sonne und Sternen"],["Bordbuch","hält Kurs, Strecke und Wetter fest"],["Kompass","zeigt nach Norden"]]},
+{t:"err",m:"s3",s:9,w:"Kolumbus bekommt ein Viertel aller Schätze .",bad:"Viertel",fix:"Zehntel"},
+{t:"mc",m:"s3",s:10,q:"Was wurde Kolumbus im Vertrag versprochen?",o:["Admiral, Vizekönig, ein Zehntel","Ein Schloss in Spanien und viel Land","Die Hälfte aller Schätze und Gold","Ein eigenes Königreich in Europa"],a:0},
+{t:"pair",m:"s3",s:9,q:"Verbinde Wort und Erklärung.",p:[["Nao","grosses, bauchiges Segelschiff"],["Karavelle","kleines, wendiges Segelschiff"],["Schiffszwieback","steinhartes Brot"]]},
+{t:"mc",m:"s3",s:9,q:"Welches Schiff war eine Nao, gross und langsam?",o:["Santa María","Pinta","Niña","Victoria"],a:0},
+{t:"err",m:"s3",s:9,w:"Alle Schiffe muss Palos als Strafe stellen .",bad:"Alle",fix:"Zwei"},
+{t:"mc",m:"s3",s:10,q:"Warum fand Kolumbus zuerst keine Mannschaft?",o:["Sie trauten dem Fremden nicht","Es gab kein Geld für den Lohn der Seeleute","Fast alle Seeleute waren krank","Die Schiffe waren schon voll besetzt"],a:0},
+{t:"mc",m:"s3",s:9,q:"Wer machte mit, sodass sich doch rund 90 Mann fanden?",o:["Martín Alonso Pinzón","Bartolomeu Dias","Martin Behaim","Vasco da Gama aus Portugal"],a:0},
+{t:"mc",m:"s3",s:11,q:"Wovor hatten die Seeleute wirklich Angst?",o:["Dass Wasser und Essen ausgehen","Dass sie vom Rand der Erde fallen","Dass die Sonne nicht mehr aufgeht","Dass das Meer zu kochen beginnt"],a:0},
+{t:"mc",m:"s3",s:10,q:"Was konnte der Steuermann nur schätzen?",o:["Wie weit das Schiff nach Westen kam","In welche Himmelsrichtung das Schiff fuhr","Wie tief das Wasser unter dem Schiff war","Wie viel Zeit vergangen war"],a:0},
+{t:"mc",m:"s3",s:9,q:"Was ass man an Bord?",o:["Zwieback, Pökelfleisch, Salzfisch","Frisches Obst und Gemüse vom Markt","Kartoffeln, Mais und Tomaten","Brot, Käse und frische Milch"],a:0},
+{t:"mc",m:"s3",s:9,q:"Was befahl das Königspaar 1492 allen Juden in Spanien?",o:["Christ werden oder Spanien verlassen","Mit Kolumbus nach Westen fahren","Die Schiffe für Kolumbus bezahlen","In Palos als Seeleute auf die Schiffe gehen"],a:0},
+{t:"mc",m:"s3",s:9,q:"Von wem ist im Vertrag von Santa Fe nicht die Rede, obwohl es um ihr Land geht?",o:["von den Menschen, die dort leben","vom Admiral Kolumbus und seinen Söhnen","vom spanischen Königspaar","von Gold, Silber und Gewürzen"],a:0},
+{t:"mc",m:"s3",s:11,q:"Wo wurde der Brief über die Fahrt schon 1493 gedruckt?",o:["Basel","Palos","Lissabon","Genua"],a:0},
+{t:"mapc",m:"s3",s:9,q:"Über welchen Ozean segelte Kolumbus nach Westen? Tippe ihn an.",c:"Atlantik",hide:1},
+/* ---------- Station 4 · Sevilla (S. 12–15) ---------- */
+{t:"ord",m:"s4",s:15,q:"Ordne von früh nach spät.",items:["Dias umsegelt die Südspitze Afrikas","Kolumbus landet in Amerika","Vertrag von Tordesillas","Da Gama erreicht Indien","Die Victoria kehrt zurück"],n:4},
+{t:"pair",m:"s4",s:15,q:"Wer erreichte was?",p:[["Dias","Südspitze Afrikas"],["da Gama","Seeweg nach Indien"],["Magellan und Elcano","Fahrt um die Welt"]]},
+{t:"mc",m:"s4",s:15,q:"In welchem Jahr erreichte Vasco da Gama Indien?",o:["1498","1488","1492","1522"],a:0},
+{t:"mc",m:"s4",s:15,q:"Für welches Land fuhr Magellan?",o:["Spanien","Portugal","Venedig","England"],a:0},
+{t:"mc",m:"s4",s:15,q:"Für welches Land fuhr Vasco da Gama?",o:["Portugal","Spanien","Venedig","England"],a:0},
+{t:"mc",m:"s4",s:12,q:"Was regelte der Vertrag von Tordesillas 1494?",o:["Eine Linie teilte die Welt in zwei Teile","Spanien kaufte Brasilien von Portugal","Portugal und Spanien teilten sich Indien","Die neuen Länder gehörten den Einheimischen"],a:0},
+{t:"err",m:"s4",s:12,w:"Land östlich der Linie sollte Spanien gehören .",bad:"Spanien",fix:"Portugal",alt:["östlich"]},
+{t:"mc",m:"s4",s:12,q:"Warum spricht man in Brasilien Portugiesisch?",o:["Die Ostspitze liegt östlich der Linie","Portugal kaufte das Land später von Spanien","Kolumbus fuhr eigentlich für Portugal","Magellan gründete dort die erste Stadt"],a:0},
+{t:"mc",m:"s4",s:12,q:"Wer wurde beim Vertrag von Tordesillas gefragt?",o:["Niemand, der dort lebte","Alle Völker Amerikas und Afrikas","Die Kaziken der Taíno auf den Inseln","Die Herrscher der Molukken"],a:0},
+{t:"mc",m:"s4",s:12,q:"Was ist Skorbut?",o:["Krankheit durch Mangel an Früchten","Krankheit, die Ratten an Bord übertragen","Ein gefährlicher Sturm im Pazifik","Ein Teil des Segelschiffs"],a:0},
+{t:"est",m:"s4",s:12,q:"Mit wie vielen Mann kam die Victoria 1522 zurück?",v:18,min:0,max:100,step:1,unit:"Mann",tol:3},
+{t:"est",m:"s4",s:12,q:"Mit wie vielen Mann war Magellan losgefahren (ca.)?",v:270,min:0,max:600,step:10,unit:"Mann",tol:30},
+{t:"mc",m:"s4",s:12,q:"Wer brachte die Victoria 1522 nach Hause?",o:["Elcano","Magellan","Pigafetta","da Gama"],a:0},
+{t:"mc",m:"s4",s:12,q:"Wo starb Magellan 1521?",o:["auf den Philippinen","in Sevilla","in Brasilien","auf den Molukken"],a:0},
+{t:"mc",m:"s4",s:13,q:"Was bewies die Fahrt der Victoria?",o:["Die Erde ist viel grösser als gedacht","Die Erde ist viel kleiner als gedacht","Asien liegt ganz nahe bei Europa","Amerika ist im Norden mit Asien verbunden"],a:0},
+{t:"mc",m:"s4",s:12,q:"Was macht den Bericht von Pigafetta wertvoll?",o:["Er war selbst dabei","Er war der König von Spanien","Er schrieb aus Sicht der Einheimischen","Er schrieb ihn 300 Jahre später"],a:0},
+{t:"mc",m:"s4",s:14,q:"Warum ist «Entdeckung» ein Wort aus europäischer Sicht?",o:["Dort lebten längst Menschen","Die Europäer kamen als Erste dorthin","In diesen Ländern lebte niemand","Das Wort ist portugiesisch"],a:0},
+{t:"mapc",m:"s4",s:12,q:"Welchen Ozean überquerte Magellan nach der Durchfahrt? Tippe ihn an.",c:"Pazifik",hide:1},
+{t:"mapc",m:"s4",s:12,q:"Über welchen Ozean fuhr da Gama von Afrika nach Indien? Tippe ihn an.",c:"Indischer Ozean",hide:1},
+{t:"mapc",m:"s4",s:12,q:"Auf welchem Kontinent liegt Calicut? Tippe ihn an.",c:"Asien",hide:1},
+{t:"mapc",m:"s4",s:12,q:"Welcher Kontinent wurde durch Tordesillas zum Teil portugiesisch? Tippe ihn an.",c:"Südamerika",hide:1},
+/* ---------- Station 5 · Guanahani (S. 16–18) ---------- */
+{t:"mc",m:"s5",s:16,q:"Wann landete Kolumbus auf Guanahani?",o:["12. Oktober 1492","3. August 1492","13. August 1521","16. November 1532"],a:0},
+{t:"mc",m:"s5",s:16,q:"Wer lebte 1492 auf den Inseln der Karibik?",o:["die Taíno","die Azteken","die Inka","die Mexica"],a:0},
+{t:"pair",m:"s5",s:16,q:"Verbinde Wort und Erklärung.",p:[["Kazike","Anführer eines Taíno-Dorfes"],["Areíto","Lied und Tanz der Taíno"],["Rekonstruktion","Nachbildung aus Funden"]]},
+{t:"mc",m:"s5",s:16,q:"Was pflanzten die Taíno an?",o:["Maniok, Mais und Bohnen","Weizen, Roggen und Hafer","Reis, Tee und Pfeffer","Zuckerrohr und Kaffee"],a:0},
+{t:"mc",m:"s5",s:17,q:"Warum nannte Kolumbus die Menschen «Indios»?",o:["Er glaubte, in Indien zu sein","So nannten sie sich selbst","Er war vorher in Indien gewesen","Das Königspaar wollte es so"],a:0},
+{t:"mc",m:"s5",s:17,q:"Warum wissen wir über die Taíno fast nur aus europäischen Quellen?",o:["Sie hatten keine Schrift","Sie wollten nichts erzählen","Ihre Bücher sind verbrannt","Sie schrieben auf Spanisch"],a:0},
+{t:"mc",m:"s5",s:16,q:"Wonach fragte Kolumbus überall?",o:["nach Gold","nach Gewürzen","nach Wasser","nach Pferden"],a:0},
+{t:"err",m:"s5",s:16,w:"Kolumbus tauscht Gold gegen Papageien und Baumwolle .",bad:"Gold",fix:"Glasperlen"},
+{t:"err",m:"s5",s:16,w:"Bis zu seinem Tod glaubte Kolumbus , Amerika erreicht zu haben .",bad:"Amerika",fix:"Asien"},
+{t:"mc",m:"s5",s:17,q:"Welches Wort kommt aus der Sprache der Taíno?",o:["Hängematte","Fernrohr","Kompass","Segel"],a:0},
+{t:"mc",m:"s5",s:17,q:"Welches Wort kommt aus der Sprache der Taíno?",o:["Kanu","Anker","Hafen","Ruder"],a:0},
+{t:"mc",m:"s5",s:17,q:"Welches Wort kommt aus der Sprache der Taíno?",o:["Hurrikan","Gewitter","Monsun","Nebel"],a:0},
+{t:"mc",m:"s5",s:16,q:"Für wen schrieb Kolumbus sein Bordbuch?",o:["für das Königspaar","für die Taíno","für seine Kinder","für seine Seeleute"],a:0},
+{t:"mc",m:"s5",s:16,q:"Wessen Sicht fehlt im Bordbuch von Kolumbus ganz?",o:["die Sicht der Taíno","die Sicht von Kolumbus","die Sicht der Spanier","die Sicht der Europäer"],a:0},
+{t:"mc",m:"s5",s:18,q:"De Bry stach sein Bild um 1594. Wofür ist es eine gute Quelle?",o:["Wie Europäer sich die Ankunft vorstellten","Wie die Ankunft am 12. Oktober wirklich aussah","Wie die Taíno sich selbst malten","Wie Kolumbus wirklich aussah"],a:0},
+{t:"mc",m:"s5",s:18,q:"«Niemand hat widersprochen.» War die Inbesitznahme darum gerecht?",o:["Nein, sie verstanden kein Wort","Ja, denn niemand hat widersprochen","Ja, die Insel hatte noch keinen Namen","Ja, die Taíno haben einen Vertrag unterschrieben"],a:0},
+{t:"mc",m:"s5",s:16,q:"Wie viele Taíno starben innerhalb von rund dreissig Jahren?",o:["die allermeisten","etwa jeder Zehnte","nur wenige","etwa die Hälfte"],a:0},
+/* ---------- Station 6 · Tenochtitlán (S. 19–21) ---------- */
+{t:"est",m:"s6",s:19,q:"Wie viele Menschen lebten 1519 in Tenochtitlán (ca.)?",v:200000,min:0,max:1000000,step:10000,unit:"Menschen",tol:30000},
+{t:"pair",m:"s6",s:19,q:"Verbinde Wort und Erklärung.",p:[["Chinampas","Garteninseln im See"],["Tribut","Abgaben eines besiegten Volkes"],["Geisel","Gefangener, mit dem man erpresst"]]},
+{t:"mc",m:"s6",s:19,q:"Womit bezahlte man auf dem Markt von Tenochtitlán?",o:["mit Kakaobohnen","mit Goldmünzen","mit Silberbarren","mit Glasperlen"],a:0},
+{t:"mc",m:"s6",s:19,q:"Wie nannten sich die Azteken selbst?",o:["Mexica","Inka","Taíno","Quechua"],a:0},
+{t:"mc",m:"s6",s:19,q:"Wer half Cortés als Übersetzerin?",o:["Malintzin","Isabella","Abena","Noemi"],a:0},
+{t:"err",m:"s6",s:19,w:"Das Volk von Tlaxcala war ein Freund der Azteken .",bad:"Freund",fix:"Feind"},
+{t:"err",m:"s6",s:19,w:"1519 landet Cortés mit 5000 Soldaten .",bad:"5000",fix:"500"},
+{t:"mc",m:"s6",s:20,q:"Warum kämpften Zehntausende Einheimische auf der Seite der Spanier?",o:["Sie hassten die Azteken","Die Spanier bezahlten sie mit viel Gold","Sie wollten unbedingt Christen werden","Cortés zwang sie mit seinen Kanonen dazu"],a:0},
+{t:"ord",m:"s6",s:19,q:"Ordne von früh nach spät.",items:["Cortés landet in Mexiko","Moctezuma empfängt die Fremden","Spanier töten Unbewaffnete beim Fest","Tenochtitlán fällt"]},
+{t:"mc",m:"s6",s:19,q:"Was tat Cortés wenige Tage nach dem Empfang?",o:["Er nahm Moctezuma als Geisel","Er segelte zurück nach Spanien","Er bezahlte den Azteken Tribut","Er schloss Frieden mit Moctezuma"],a:0},
+{t:"mc",m:"s6",s:19,q:"Wann fiel Tenochtitlán?",o:["13. August 1521","12. Oktober 1492","16. November 1532","8. September 1522"],a:0},
+{t:"mc",m:"s6",s:20,q:"Warum waren die Pocken in Amerika so tödlich?",o:["Niemand hatte Abwehrkräfte","Es gab dort keine Ärzte","Die Spanier vergifteten das Wasser","Es war dort viel zu heiss"],a:0},
+{t:"mc",m:"s6",s:21,q:"«Moctezuma hielt Cortés für einen Gott.» Was sagen Forschende heute?",o:["Zweifelhaft: Es stammt von Spaniern","Stimmt: Moctezuma schrieb es selbst auf","Stimmt: Alle Azteken in der Stadt glaubten das","Stimmt: Malintzin hat es übersetzt"],a:0},
+{t:"mc",m:"s6",s:21,q:"«500 Spanier besiegten das Aztekenreich.» Was stimmt?",o:["Falsch: Verbündete und Pocken halfen mit","Stimmt genau so, sie waren allein","Falsch: Es waren nur 50 Spanier","Falsch: Die Azteken gewannen den Krieg"],a:0},
+{t:"mc",m:"s6",s:19,q:"Was ist besonders am Bericht aus Tlatelolco?",o:["Er stammt von den Besiegten","Er stammt von Cortés und seinen Soldaten","Er wurde erst 1990 geschrieben","Er stammt von Kolumbus"],a:0},
+{t:"mc",m:"s6",s:21,q:"In welcher Sprache schrieben die Überlebenden den Bericht?",o:["Nahuatl","Spanisch","Latein","Quechua"],a:0},
+{t:"mapc",m:"s6",s:19,q:"Auf welchem Kontinent lag Tenochtitlán? Tippe ihn an.",c:"Nordamerika",hide:1},
+/* ---------- Station 7 · Cajamarca (S. 22–24, S. 31) ---------- */
+{t:"est",m:"s7",s:22,q:"Wie lang war das Inkareich (über …)?",v:4000,min:0,max:10000,step:250,unit:"km",tol:500},
+{t:"est",m:"s7",s:22,q:"Mit wie vielen Mann kam Pizarro nach Cajamarca?",v:168,min:0,max:1000,step:4,unit:"Mann",tol:20},
+{t:"est",m:"s7",s:22,q:"Wie weit trugen die Chaski Nachrichten an einem Tag?",v:250,min:0,max:600,step:10,unit:"km",tol:30},
+{t:"pair",m:"s7",s:22,q:"Verbinde Wort und Erklärung.",p:[["Chaski","Stafettenläufer"],["Quipu","Knotenschnüre für Zahlen"],["Terrassen","Felder als Stufen im Berg"]]},
+{t:"mc",m:"s7",s:22,q:"Was gab es im Inkareich nicht?",o:["Geld","Strassen","Vorratshäuser","Felder"],a:0},
+{t:"mc",m:"s7",s:22,q:"Was wuchs auf den Terrassen der Inka?",o:["Kartoffeln und Mais","Zuckerrohr und Kaffee","Weizen und Reben","Pfeffer und Zimt"],a:0},
+{t:"ord",m:"s7",s:22,q:"Vier Schritte zum Untergang: Ordne von früh nach spät.",items:["Seuche tötet den Herrscher","Bürgerkrieg der Brüder","Hinterhalt in Cajamarca","Atahualpa wird getötet"]},
+{t:"mc",m:"s7",s:23,q:"Warum wollte Pizarro das Inkareich erobern?",o:["Wegen Gold und Silber","Um die Inka zu beschützen","Um Gewürze zu finden","Um Kartoffeln zu holen"],a:0},
+{t:"mc",m:"s7",s:23,q:"Welche Lage traf Pizarro 1532 an?",o:["Seuche und Bürgerkrieg schwächten es","Das Reich war stark und ganz vereint","Die Inka hatten schon Pferde und Kanonen","Eine Dürre hatte alle Felder zerstört"],a:0},
+{t:"mc",m:"s7",s:22,q:"Gegen wen kämpfte Atahualpa im Bürgerkrieg?",o:["gegen Huáscar","gegen Pizarro","gegen Moctezuma","gegen die Azteken"],a:0},
+{t:"err",m:"s7",s:22,w:"Die Spanier nahmen das Lösegeld und liessen Atahualpa frei .",bad:"frei",fix:"töten"},
+{t:"err",m:"s7",s:22,w:"Atahualpa kommt mit Tausenden bewaffneten Begleitern .",bad:"bewaffneten",fix:"unbewaffneten"},
+{t:"mc",m:"s7",s:22,q:"Was taten die Spanier mit dem Gold des Lösegelds?",o:["Sie schmolzen es zu Barren ein","Sie gaben es den Inka zurück","Sie stellten es in Kirchen aus","Sie vergruben es in den Anden"],a:0},
+{t:"mc",m:"s7",s:24,q:"Welche Sprache der Inka sprechen heute noch rund 8 Millionen Menschen?",o:["Quechua","Nahuatl","Latein","Taíno"],a:0},
+{t:"mc",m:"s7",s:23,q:"Wie hiess die Hauptstadt des Inkareichs?",o:["Cusco","Cajamarca","Tenochtitlán","Sevilla"],a:0},
+{t:"mc",m:"s7",s:24,q:"Guaman Poma zeichnete Atahualpa. Warum ist seine Sicht wertvoll?",o:["Er stammte aus den Anden","Er war in Cajamarca dabei","Er war Pizarros Sekretär","Er war ein spanischer Soldat"],a:0},
+{t:"mc",m:"s7",s:31,q:"Was wiederholt sich in Guanahani, Tenochtitlán und Cajamarca?",o:["Gier nach Gold und Krankheiten","Die Einheimischen gewinnen den Krieg","Die Europäer kommen in friedlicher Absicht","Die Europäer haben keine Verbündeten"],a:0},
+{t:"mapc",m:"s7",s:22,q:"Auf welchem Kontinent lag das Inkareich? Tippe ihn an.",c:"Südamerika",hide:1},
+/* ---------- Station 8 · Hispaniola (S. 25–27) ---------- */
+{t:"pair",m:"s8",s:25,q:"Verbinde Wort und Erklärung.",p:[["Kolonie","erobertes, ausgebeutetes Gebiet"],["Encomienda","Zwangsarbeit für spanische Siedler"],["Plantage","Betrieb mit nur einer Pflanze"]]},
+{t:"mc",m:"s8",s:26,q:"Warum starben fast alle Taíno?",o:["Gewalt, Zwangsarbeit, Hunger, Krankheiten","Ein grosser Hurrikan zerstörte die Inseln","Ein Krieg gegen die Azteken","Sie wanderten alle nach Europa aus"],a:0},
+{t:"mc",m:"s8",s:25,q:"Wer fragte 1511 in einer Predigt: «Sind sie etwa keine Menschen?»",o:["Antonio de Montesinos","Hernán Cortés","Francisco Pizarro","Christoph Kolumbus"],a:0},
+{t:"mc",m:"s8",s:25,q:"Welcher Priester kämpfte für die Rechte der Einheimischen?",o:["Bartolomé de las Casas","Hernán Cortés","Francisco Pizarro","Vasco da Gama"],a:0},
+{t:"mc",m:"s8",s:26,q:"Was kritisierte Montesinos?",o:["Die Siedler quälten die Einheimischen","Die Einheimischen arbeiteten viel zu wenig","Die Schiffe aus Spanien kamen zu selten","Der König bekam zu wenig Gold"],a:0},
+{t:"pair",m:"s8",s:25,q:"Dreieckshandel: Was fuhr auf welcher Strecke?",p:[["Europa → Westafrika","Stoffe, Waffen, Alkohol"],["Westafrika → Amerika","versklavte Menschen"],["Amerika → Europa","Zucker, Kaffee, Baumwolle"]]},
+{t:"ord",m:"s8",s:25,q:"Dreieckshandel: Tippe die Strecke der Schiffe der Reihe nach.",items:["Europa (Start)","Westafrika","Amerika","Europa (zurück)"]},
+{t:"est",m:"s8",s:25,q:"Wie viele Menschen wurden aus Afrika verschleppt?",v:12,min:0,max:50,step:1,unit:"Millionen",tol:2},
+{t:"mc",m:"s8",s:25,q:"Wie viele Menschen starben etwa bei der Überfahrt?",o:["etwa jeder Siebte","etwa jeder Zweite","etwa jeder Hundertste","etwa jeder Tausendste"],a:0},
+{t:"mc",m:"s8",s:26,q:"Wofür mussten die Versklavten in der Karibik vor allem arbeiten?",o:["auf Zuckerplantagen","in Banken in Europa","als Kapitäne auf Schiffen","als Soldaten in Spanien"],a:0},
+{t:"err",m:"s8",s:25,w:"1791 beginnt im spanischen Teil der Insel ein grosser Aufstand .",bad:"spanischen",fix:"französischen"},
+{t:"mc",m:"s8",s:25,q:"Was geschah 1804?",o:["Ehemalige Sklaven gründeten Haiti","Spanien schaffte die Sklaverei ab","Kolumbus kehrte zurück","Die Taíno eroberten Hispaniola"],a:0},
+{t:"mc",m:"s8",s:25,q:"Warum ist der Bericht von Olaudah Equiano so wichtig?",o:["Er hat es selbst erlebt","Er war Kapitän eines Sklavenschiffs","Er besass eine grosse Plantage","Er schrieb für den König von Spanien"],a:0},
+{t:"mc",m:"s8",s:27,q:"Der Kapitän sagt: «Es ist erlaubt.» Reicht das?",o:["Nein, erlaubt heisst nicht gerecht","Ja, Gesetze sind immer gerecht","Ja, alle fanden es damals gut","Ja, die Versklavten waren einverstanden"],a:0},
+{t:"mc",m:"s8",s:27,q:"Warum wurde der Plan des Schiffs Brookes zur Waffe gegen den Sklavenhandel?",o:["Jeder sah, wie eng die Menschen lagen","Er war bunt und sehr schön gemalt","Er zeigte, wie viel Gold an Bord war","Er war lange Zeit streng geheim"],a:0},
+{t:"mc",m:"s8",s:27,q:"Wann verbot Grossbritannien den Sklavenhandel?",o:["1807","1492","1700","1950"],a:0},
+{t:"mapc",m:"s8",s:25,q:"Von welchem Kontinent wurden Millionen Menschen verschleppt? Tippe ihn an.",c:"Afrika",hide:1},
+/* ---------- Station 9 · Basel (S. 28–30) ---------- */
+{t:"mc",m:"s9",s:28,q:"Was kam aus Amerika nach Europa?",o:["Kartoffel","Weizen","Kaffee","Zuckerrohr"],a:0},
+{t:"mc",m:"s9",s:28,q:"Was kam aus Amerika nach Europa?",o:["Tomate","Rind","Banane","Schwein"],a:0},
+{t:"mc",m:"s9",s:28,q:"Was kam aus Amerika nach Europa?",o:["Kakao","Kaffee","Weizen","Huhn"],a:0},
+{t:"mc",m:"s9",s:28,q:"Was brachten die Europäer nach Amerika?",o:["Pferd","Mais","Kartoffel","Truthahn"],a:0},
+{t:"mc",m:"s9",s:28,q:"Was brachten die Europäer nach Amerika?",o:["Weizen","Kakao","Tabak","Kürbis"],a:0},
+{t:"mc",m:"s9",s:28,q:"Welche Krankheit kam mit den Europäern nach Amerika?",o:["Masern","Skorbut","Seekrankheit","Höhenkrankheit"],a:0},
+{t:"err",m:"s9",s:28,w:"Das Pferd kam aus Amerika nach Europa .",bad:"Amerika",fix:"Europa",alt:["Europa"]},
+{t:"pair",m:"s9",s:28,q:"Verbinde Wort und Erklärung.",p:[["Kolumbus-Austausch","weltweiter Tausch seit 1492"],["indigen","lebten dort vor der Eroberung"],["Amtssprache","offizielle Sprache eines Staates"]]},
+{t:"mc",m:"s9",s:28,q:"Welche Sprache spricht man in den meisten Ländern Süd- und Mittelamerikas?",o:["Spanisch","Portugiesisch","Englisch","Französisch"],a:0},
+{t:"mc",m:"s9",s:28,q:"Welche Sprache spricht man in Brasilien?",o:["Portugiesisch","Spanisch","Englisch","Französisch"],a:0},
+{t:"mc",m:"s9",s:29,q:"Warum war der Kolumbus-Austausch nicht gerecht?",o:["Amerika verlor Menschen und Land","Amerika bekam mehr Tiere als Europa","Europa musste für alles viel bezahlen","Beide Seiten verloren gleich viel"],a:0},
+{t:"mc",m:"s9",s:29,q:"Was hatte die Schweiz mit dem Sklavenhandel zu tun?",o:["Kaufleute und Banken verdienten mit","Die Schweiz hatte eigene Kolonien","Nichts, die Schweiz war nicht beteiligt","Schweizer Soldaten fingen Menschen"],a:0},
+{t:"est",m:"s9",s:28,q:"An wie vielen Sklavenschiffen waren Firmen der Basler Familie Burckhardt beteiligt?",v:21,min:0,max:100,step:1,unit:"Schiffen",tol:3},
+{t:"mc",m:"s9",s:28,q:"Wie heisst der 12. Oktober in Venezuela?",o:["Tag des indigenen Widerstands","Tag der Entdeckung Amerikas","Tag der spanischen Welt","Tag des grossen Admirals Kolumbus"],a:0},
+{t:"mc",m:"s9",s:28,q:"Warum wurden manche Kolumbus-Denkmäler gestürzt?",o:["Man fragt heute nach den Folgen","Kolumbus ist heute ganz unbekannt","Die Statuen waren aus purem Gold","Spanien wollte sie unbedingt zurückhaben"],a:0},
+{t:"mc",m:"s9",s:30,q:"Woher stammt die Kartoffel?",o:["aus den Anden","aus den Alpen","aus Indien","aus Afrika"],a:0},
+{t:"ord",m:"s9",s:31,q:"Der ganze Weg des Logbuchs: Ordne von früh nach spät.",items:["Dias an der Südspitze Afrikas","Kolumbus auf Guanahani","Fall von Tenochtitlán","Hinterhalt in Cajamarca","Gründung von Haiti"],n:4},
+{t:"mapc",m:"s9",s:30,q:"Auf welchem Kontinent wurde die Kartoffel zuerst angebaut? Tippe ihn an.",c:"Südamerika",hide:1}
+];
+
 /* ---------- Dossier-Modus: Aufgaben aus dem Missionslogbuch ---------- */
 const CGK={A:"Afrika",S:"Asien",E:"Europa",N:"Nordamerika",M:"Südamerika",U:"Australien",X:"Antarktika",a:"Atlantik",p:"Pazifik",i:"Indischer Ozean"};
 const CGN={"Atlantischer Ozean":"Atlantik","Pazifischer Ozean":"Pazifik"};
@@ -2840,11 +3018,22 @@ function mapcRate(la,lo,land,T,nearL){const ocean=OCEANS.includes(T),L=g25(GEO.c
   if(!ocean){if(CGK[L]===T)return{ok:1};if(!land&&nearL&&L=='.'){const nb=near25(GEO.cl,la,lo);if(nb.length&&nb.every(k=>CGK[k]===T))return{ok:1}}}
   else{if(!land&&(CGK[O]===T||near25(GEO.co,la,lo).some(k=>CGK[k]===T)))return{ok:1}}
   let c=land?(L!="."?L:near25(GEO.cl,la,lo)[0]):(O!="."?O:near25(GEO.co,la,lo)[0]);if(!land&&!c&&L!=".")c=L;if(c&&CGK[c]===T&&!ocean)return{ok:1};return{ok:0,c:c?CGK[c]:null}}
-function msBit(k){return 1<<MISSIONEN.findIndex(m=>m.k==k)}
-const MS_MC1=MC1.reduce((a,k)=>a|msBit(k),0),MS_ALL=(1<<MISSIONEN.length)-1;
-function msNames(ms){return MISSIONEN.filter(m=>ms&msBit(m.k)).map(m=>m.n.split(" ")[0])}
+/* Themen: ms = Thema·1024 + Missionen/Stationen (Bits) */
+const TOPICS=[
+ {n:"Planet Erde",u:"Missionen",u1:"Mission",book:"Logbuch",MIS:MISSIONEN,MC1,F:FRAGEN,base:0,q1:"bis Missionscheck 1",coord:"m06",errQ:"Was stimmt nicht im Funkspruch?",errK:"📻 Funkspruch von Kadett Kiko",pick:"Welche Missionen hatte die Klasse schon?",pickS:"Welche Missionen hattest du schon?"},
+ {n:"Das Logbuch",u:"Stationen",u1:"Station",book:"Dossier",MIS:LB_ST,MC1:LB_LK,F:LB_FRAGEN,base:400,q1:"bis Lernkontrolle (1–4)",coord:null,errQ:"Was stimmt nicht im Logbuch?",errK:"📜 Aus dem Logbuch von Jakob",pick:"Welche Stationen hatte die Klasse schon?",pickS:"Welche Stationen hattest du schon?"}];
+function tpOf(ms){const t=(ms||0)>>10;return TOPICS[t]?t:0}
+function TP(ms){return TOPICS[tpOf(ms)]}
+function msBit(k){for(const T of TOPICS){const i=T.MIS.findIndex(m=>m.k==k);if(i>=0)return 1<<i}return 0}
+function msMC1(t){return (t<<10)|TOPICS[t].MC1.reduce((a,k)=>a|msBit(k),0)}
+function msAll(t){return (t<<10)|((1<<TOPICS[t].MIS.length)-1)}
+function msOk(m){return Number.isInteger(m)&&TOPICS[m>>10]&&(m&1023)>0&&(m&1023)<(1<<TOPICS[m>>10].MIS.length)}
+const MS_MC1=msMC1(0),MS_ALL=msAll(0);
+function msNames(ms){return TP(ms).MIS.filter(m=>ms&msBit(m.k)).map(m=>m.n.split(" ")[0])}
+function fById(id){for(const T of TOPICS){const j=id-T.base;if(j>=0&&j<T.F.length&&!(id>=200&&id<400))return T.F[j]}return null}
+function isDq(id){return id>=0&&!(id>=200&&id<400)}
 /* Aufgabe aus der Liste vorbereiten (Reihenfolgen pro Kind gemischt) */
-function prepD(f,R){const t={...f,d:1};if(!t.q)t.q={err:"Was stimmt nicht im Funkspruch?",mc:"Was stimmt?"}[f.t]||"";
+function prepD(f,R,tp){const t={...f,d:1,tp:tp||0};if(!t.q)t.q={err:TOPICS[tp||0].errQ,mc:"Was stimmt?"}[f.t]||"";
   if(f.t=="mc"){const idx=shuf(R,f.o.map((_,j)=>j));t.opts=idx.map(j=>f.o[j]);t.ans=idx.indexOf(f.a);t.sol=f.o[f.a];delete t.o}
   else if(f.t=="ord"){let it=f.items;if(f.n&&f.n<it.length){const st=Math.floor(R()*(it.length-f.n+1));it=it.slice(st,st+f.n)}t.items=it;t.mix=shuf(R,it);if(t.mix.join()==it.join())t.mix=it.slice().reverse();t.sol=it.join(" → ")}
   else if(f.t=="pair"){t.p=shuf(R,f.p);t.rmix=shuf(R,f.p.map(x=>x[1]));t.sol=f.p.map(x=>x[0]+" = "+x[1]).join(" · ")}
@@ -2859,10 +3048,10 @@ function prepD(f,R){const t={...f,d:1};if(!t.q)t.q={err:"Was stimmt nicht im Fun
   return t}
 function fmtN(v){const[a,b]=String(v).split(".");return a.replace(/\B(?=(\d{3})+(?!\d))/g,"'")+(b?"."+b:"")}
 /* Liste für eine Runde: alle angehakten Missionen, gemischt; bei Gradnetz zusätzlich Koordinaten-Aufgaben */
-function buildD(seed,ms,mix){const R=rng(seed*13+(mix||0)*7+5);const pool=FRAGEN.filter(f=>ms&msBit(f.m));const coord=!!(ms&msBit("m06"));
+function buildD(seed,ms,mix){const R=rng(seed*13+(mix||0)*7+5);const tp=tpOf(ms),T=TOPICS[tp];const pool=T.F.filter(f=>ms&msBit(f.m));const coord=!!(T.coord&&(ms&msBit(T.coord)));
   const out=[];let last=null;
   for(let pass=0;pass<6&&out.length<240;pass++){const sh=shuf(R,pool);if(sh.length>1&&last&&sh[0]===last){sh.push(sh.shift())}
-    sh.forEach((f,j)=>{const t=prepD(f,R);t.fi=FRAGEN.indexOf(f);out.push(t);if(coord&&j%3==2){const g=gen(seed+out.length*31+pass,1);out.push(g[Math.floor(R()*g.length)])}});last=sh[sh.length-1]}
+    sh.forEach((f,j)=>{const t=prepD(f,R,tp);t.fi=T.base+T.F.indexOf(f);out.push(t);if(coord&&j%3==2){const g=gen(seed+out.length*31+pass,1);out.push(g[Math.floor(R()*g.length)])}});last=sh[sh.length-1]}
   if(!out.length){const g=gen(seed,1);return g}
   return out}
 /* ---------- Darstellung der Aufgabenarten ---------- */
@@ -2884,7 +3073,7 @@ DQ.pair=(el,tk,A)=>{let sel=null,done=0;el.innerHTML=`<div class="dpair"><div>${
     if(b.dataset.v===tk.p[sel][1]){const n=done%3;L[sel].className="dl ok c"+n;L[sel].disabled=true;b.className="dr ok c"+n;b.disabled=true;sel=null;done++;if(done==tk.p.length)A.ok()}
     else{A.wrong("Das passt nicht zusammen.");if(A.tries()>=2){const g=Rr.find(x=>x.dataset.v===tk.p[sel][1]);if(g)g.classList.add("hint")}}});
   A.solve(()=>{tk.p.forEach((x,j)=>{if(L[j].disabled)return;L[j].click();Rr.find(y=>y.dataset.v===x[1]).click()})})};
-DQ.err=(el,tk,A)=>{const w=tk.w.split(" ");el.innerHTML=`<div class="dradio"><div class="kick">📻 Funkspruch von Kadett Kiko</div><div class="dw">${w.map((x,j)=>/^[.,!?]$/.test(x)?`<span>${x}</span>`:`<button data-j="${j}">${esc(x)}</button>`).join(" ")}</div></div><div class="dsub">Ein Wort ist falsch. Tippe es an.</div>`;
+DQ.err=(el,tk,A)=>{const w=tk.w.split(" ");el.innerHTML=`<div class="dradio"><div class="kick">${TOPICS[tk.tp||0].errK}</div><div class="dw">${w.map((x,j)=>/^[.,!?]$/.test(x)?`<span>${x}</span>`:`<button data-j="${j}">${esc(x)}</button>`).join(" ")}</div></div><div class="dsub">Ein Wort ist falsch. Tippe es an.</div>`;
   const bs=[...el.querySelectorAll(".dw button")];const good=bs.find(b=>w[+b.dataset.j]===tk.bad);
   bs.forEach(b=>b.onclick=()=>{if(A.busy()||b.disabled)return;if(b!==good&&(tk.alt||[]).includes(w[+b.dataset.j])){b.classList.add("ok");good.classList.add("ok");good.innerHTML=`<s>${esc(tk.bad)}</s> ${esc(tk.fix)}`;A.ok();return}if(b===good){b.classList.add("ok");b.innerHTML=`<s>${esc(tk.bad)}</s> ${esc(tk.fix)}`;A.ok()}else{b.classList.add("no");b.disabled=true;A.wrong("Dieses Wort stimmt. Lies den Satz nochmals.");if(A.tries()>=2)A.hint(good)}});
   A.solve(()=>good.click())};
@@ -2960,9 +3149,9 @@ function play(o){/* o:{seed,lv,me,team,mix,T1,dur,onProg(k,p),onSave,onDone(res)
     const ns=tk.la==0?"auf dem Äquator":`${Math.abs(tk.la)}° nach ${tk.la>0?"oben (N)":"unten (S)"}`,ow=tk.lo==0?"auf dem Nullmeridian":Math.abs(tk.lo)==180?"ganz am Rand (180°)":`${Math.abs(tk.lo)}° nach ${tk.lo>0?"rechts (O)":"links (W)"}`;return `zuerst ${ns}, dann ${ow}`}
   function qOf(tk){if(tk.d)return tk.q;return tk.t=="set"?"Punkt setzen: "+fmtAny(tk,tk.la,tk.lo):tk.t=="where"?"Wo liegt "+fC(tk.la,tk.lo)+"?":tk.t=="fix"?"Fehler in "+tk.ex:"Gelber Punkt ablesen"}
   function show(){if(doneFlag)return;tries=0;lockT++;app.classList.remove("locked");if(rsT){tries=rsT;rsT=0;if(tries>=2)setTimeout(()=>{const t2=task(i),ob=document.querySelector(".opts");if(ob&&t2.opts){const g=ob.querySelector(`[data-j="${t2.ans}"]`);if(g&&!g.classList.contains("hint")){g.classList.add("hint");g.insertAdjacentHTML("afterbegin","✓ ")}}const ov=$("ov");if(ov&&(t2.t=="where"||t2.t=="set")&&!ov.querySelector(".reveal"))ov.insertAdjacentHTML("beforeend",mark(t2,t2.la,t2.lo,"reveal",rr(t2)*1.5))},0);const rest=rsL-now();rsL=0;if(rest>200)setTimeout(()=>lock(Math.min(5000,rest),"Weiter nach der Pause …"),0)}const tk=task(i);if(DBQ||location.hostname=="localhost")window.__tk=tk;let body="";const btns=()=>`<div class="opts" id="opts">${tk.opts.map((x,j)=>`<button data-j="${j}">${dz(x)}</button>`).join("")}</div>`;
-    if(tk.d){body=`<div class="prompt"><div class="q dq-q">${esc(tk.q)}</div>${tk.t=="mapc"?`<div class="c"><em>${esc(tk.c)}</em></div>`:""}</div><!--FB--><div class="dq dq-${tk.t}" id="dq"></div>`;
+    if(tk.d){body=`<div class="prompt"><div class="q dq-q">${esc(tk.q)}</div>${tk.t=="mapc"&&!tk.hide?`<div class="c"><em>${esc(tk.c)}</em></div>`:""}</div><!--FB--><div class="dq dq-${tk.t}" id="dq"></div>`;
       app.innerHTML=header()+`<div class="task">${body.replace('<!--FB-->',`<div class="fb" id="fb" aria-live="polite">${o.team?"Wechselt euch nach jeder Aufgabe ab.":"&nbsp;"}</div>`)}</div>`;o.onShow&&o.onShow();
-      const api={ok,wrong:m=>wrong(m+(tk.s?` <span class="lsp">📖 Logbuch S. ${tk.s}</span>`:"")),busy:()=>busy,tries:()=>tries,hint:b=>{if(b&&!b.classList.contains("hint")){b.classList.add("hint");b.insertAdjacentHTML("afterbegin","✓ ")}},solve:f=>{if(DBQ||location.hostname=="localhost")window.__dsolve=f}};
+      const api={ok,wrong:m=>wrong(m+(tk.s?` <span class="lsp">📖 ${TOPICS[tk.tp||0].book} S. ${tk.s}</span>`:"")),busy:()=>busy,tries:()=>tries,hint:b=>{if(b&&!b.classList.contains("hint")){b.classList.add("hint");b.insertAdjacentHTML("afterbegin","✓ ")}},solve:f=>{if(DBQ||location.hostname=="localhost")window.__dsolve=f}};
       window.__dsolve=null;DQ[tk.t]($("dq"),tk,api);return}
     if(tk.t=="fix"){body=`<div class="prompt"><div class="q">Was ist falsch an dieser Koordinate?</div></div><!--FB--><div class="fix"><div class="expr">${dz(tk.ex)}</div>${btns()}</div>`}
     else{const map=tk.map=="ch"?chSVG():worldSVG(tk);
@@ -3065,11 +3254,11 @@ function hwCheck(){const m=document.createElement("div");m.className="modal";m.i
   const go=()=>{const r=hwRead($("hwi").value),o=$("hwo");if(!r){o.innerHTML="Das ist kein gültiger Code. Tippfehler?";return}if(!r.ok){o.innerHTML="❌ <b>Code stimmt nicht.</b> Er wurde verändert oder falsch abgeschrieben.";return}
     o.innerHTML=`✅ <b>Echt.</b> ${LV[r.lv].n}${r.lv==3?" ("+esc(msSum(r.ms||MS_MC1))+")":""} · am ${r.date} · <b>${r.k} Aufgaben gelöst</b> · ${r.e} Fehler`};
   $("hwg").onclick=go;$("hwi").onkeydown=e=>{if(e.key=="Enter")go()};$("hwx").onclick=()=>m.remove();$("hwi").focus()}
-function knRow(id,n,st){let q="",a="";if(id<200){const f=FRAGEN[id];if(!f)return"";const t=prepD(f,rng(1));if(f.t=="ord")t.sol=f.items.join(" → ");if(f.t=="pair")t.sol=f.p.map(x=>x[0]+" = "+x[1]).join(" · ");q=t.t=="err"?"Funkspruch: «"+f.w.replace(/ ([.,])/g,"$1")+"»":t.q+(t.t=="mapc"?" "+f.c:"");a=t.sol}else{const L={200:"Punkt setzen auf der Weltkarte",201:"Punkt setzen auf der Schweizer Karte",202:"«Wo liegt dieser Punkt?» (Kontinent oder Ozean)",203:"Koordinate ablesen (Weltkarte)",204:"Koordinate ablesen (Schweizer Karte, Minuten)",205:"Fehler in der Koordinate finden"};q=L[id]||"Koordinaten-Aufgabe";a={200:"Zuerst Breite (N/S, oben/unten), dann Länge (O/W, rechts/links).",201:"Jede gestrichelte Linie ist 15′. Zuerst Breite (N), dann Länge (O).",202:"Punkt suchen, dann schauen: Land oder Meer?",203:"Breite zuerst, mit N/S; dann Länge mit O/W.",204:"Grad ablesen, dann Striche zählen: 1 Strich = 15′.",205:"Breite ≤ 90°, Länge ≤ 180°, Minuten ≤ 59′, Breite zuerst."}[id]||""}
+function knRow(id,n,st){let q="",a="";if(isDq(id)){const f=fById(id);if(!f)return"";const t=prepD(f,rng(1));if(f.t=="ord")t.sol=f.items.join(" → ");if(f.t=="pair")t.sol=f.p.map(x=>x[0]+" = "+x[1]).join(" · ");q=t.t=="err"?"Funkspruch: «"+f.w.replace(/ ([.,])/g,"$1")+"»":t.q+(t.t=="mapc"&&!f.hide?" "+f.c:"");a=t.sol}else{const L={200:"Punkt setzen auf der Weltkarte",201:"Punkt setzen auf der Schweizer Karte",202:"«Wo liegt dieser Punkt?» (Kontinent oder Ozean)",203:"Koordinate ablesen (Weltkarte)",204:"Koordinate ablesen (Schweizer Karte, Minuten)",205:"Fehler in der Koordinate finden"};q=L[id]||"Koordinaten-Aufgabe";a={200:"Zuerst Breite (N/S, oben/unten), dann Länge (O/W, rechts/links).",201:"Jede gestrichelte Linie ist 15′. Zuerst Breite (N), dann Länge (O).",202:"Punkt suchen, dann schauen: Land oder Meer?",203:"Breite zuerst, mit N/S; dann Länge mit O/W.",204:"Grad ablesen, dann Striche zählen: 1 Strich = 15′.",205:"Breite ≤ 90°, Länge ≤ 180°, Minuten ≤ 59′, Breite zuerst."}[id]||""}
   return `<div class="knr"><div class="knn">${n}<small style="display:block;font-size:.45em;color:var(--mut)">${n==1?"Kind":"Kinder"}</small></div><div><div class="knq">${esc(q)}</div><div class="kna">→ ${esc(a)}</div></div></div>`}
 /* ---------- Hausaufgabe mit Rangliste (Link teilen, ohne Namen) ---------- */
 function hwState(list){let start=null;const names=[],best={},tries={},solved={};
-  for(const o of list){if(!start&&o.s==1&&o.b===2&&o.r===1&&o.x===o.c*100+1)start={v:[0,1,2,3].includes(o.v)?o.v:0,m:Number.isInteger(o.m)&&o.m>0&&o.m<1024?o.m:MS_MC1,d:Number.isInteger(o.k)&&o.k>=1&&o.k<=15?o.k:2,t:o.t};
+  for(const o of list){if(!start&&o.s==1&&o.b===2&&o.r===1&&o.x===o.c*100+1)start={v:[0,1,2,3].includes(o.v)?o.v:0,m:msOk(o.m)?o.m:MS_MC1,d:Number.isInteger(o.k)&&o.k>=1&&o.k<=15?o.k:2,t:o.t};
     if(typeof o.j=="string"){const n=cleanN(o.j);if(okN(n)&&!names.includes(n))names.push(n)}
     if(typeof o.g=="string"&&o.r===1){const n=cleanN(o.g);if(!okN(n))continue;const k=Math.max(0,Math.min(99,20*(start?start.d:5),o.k|0)),p=Math.max(0,Math.min(100*k,o.p|0));tries[n]=(tries[n]||0)+1;solved[n]=(solved[n]||0)+k;if(best[n]==null||p>best[n])best[n]=p;if(!names.includes(n))names.push(n)}}
   const rank=Object.keys(best).map(n=>[n,best[n],tries[n],solved[n]]).sort((a,b)=>b[1]-a[1]||b[3]-a[3]||a[0].localeCompare(b[0],"de"));let pr=null,rk=0;rank.forEach((x,i)=>{if(x[1]!==pr){rk=i+1;pr=x[1]}x.rk=rk});return{start,names,rank}}
@@ -3235,13 +3424,13 @@ function offline(c){stopAll();let lv=0,r=1,d=3;const offName=(LS.get("kd-me",{})
   $("bB").onclick=()=>joinCode(String(c));$("bG").onclick=()=>play({seed:c*100+r,lv,ms:MS_MC1,me:offName,mix:1+Math.floor(Math.random()*1e9),T1:now()+CD,dur:d*60,onDone:res=>{setTimeout(()=>{app.innerHTML=`<div class="center"><div class="kick">Sag es Herrn Andreani</div><div class="call" style="font-size:36px">${esc(offName)}</div><div class="score">${res.p}</div><div class="sub" style="font-size:22px">Punkte · Runde ${r}</div><div class="stats"><div class="stat"><b>${res.k}</b><span>gelöst</span></div><div class="stat"><b>${res.e}</b><span>Fehler</span></div></div><button class="ghost" id="bB">Weiter</button></div>`;$("bB").onclick=draw},900)}})}
   draw()}
 /* ---------- Allein üben ---------- */
-function msPick(ms,solo){return `<div class="mspick">${solo?"":`<div class="mskick">Welche Missionen hatte die Klasse schon?</div>`}<div class="msg">${MISSIONEN.map(m=>`<button class="mchip ${ms&msBit(m.k)?"on":""}" data-ms="${m.k}">${ms&msBit(m.k)?"✓ ":""}${m.n}</button>`).join("")}<button class="mchip q" data-mq="mc1">↺ bis Missionscheck 1</button><button class="mchip q" data-mq="all">★ Alles</button></div><div class="mscount">${FRAGEN.filter(f=>ms&msBit(f.m)).length} Aufgaben${ms&msBit("m06")?" + Koordinaten":""}</div></div>`}
-function msSum(ms){return ms==MS_ALL?"alle Missionen":ms==MS_MC1?"bis Missionscheck 1":msNames(ms).join(", ")}
-function bindMs(root,get,set){root.querySelectorAll("[data-ms]").forEach(b=>b.onclick=()=>{let v=get()^msBit(b.dataset.ms);if(!v)return;set(v)});root.querySelectorAll("[data-mq]").forEach(b=>b.onclick=()=>set(b.dataset.mq=="all"?MS_ALL:MS_MC1))}
+function msPick(ms,solo){const t=tpOf(ms),T=TOPICS[t];return `<div class="mspick"><div class="mtabs">${TOPICS.map((X,j)=>`<button class="mchip mtab ${j==t?"on":""}" data-mt="${j}">${j==t?"✓ ":""}${X.n}</button>`).join("")}</div>${solo?"":`<div class="mskick">${T.pick}</div>`}<div class="msg">${T.MIS.map(m=>`<button class="mchip ${ms&msBit(m.k)?"on":""}" data-ms="${m.k}">${ms&msBit(m.k)?"✓ ":""}${m.n}</button>`).join("")}<button class="mchip q" data-mq="mc1">↺ ${T.q1}</button><button class="mchip q" data-mq="all">★ Alles</button></div><div class="mscount">${T.F.filter(f=>ms&msBit(f.m)).length} Aufgaben${T.coord&&(ms&msBit(T.coord))?" + Koordinaten":""}</div></div>`}
+function msSum(ms){const t=tpOf(ms),T=TOPICS[t];return T.n+" · "+(ms==msAll(t)?"alle "+T.u:ms==msMC1(t)?T.q1:T.u+" "+msNames(ms).join(", "))}
+function bindMs(root,get,set){root.querySelectorAll("[data-ms]").forEach(b=>b.onclick=()=>{let v=get()^msBit(b.dataset.ms);if(!(v&1023))return;set(v)});root.querySelectorAll("[data-mq]").forEach(b=>b.onclick=()=>{const t=tpOf(get());set(b.dataset.mq=="all"?msAll(t):msMC1(t))});root.querySelectorAll("[data-mt]").forEach(b=>b.onclick=()=>{const t=+b.dataset.mt;if(t!==tpOf(get()))set(msMC1(t))})}
 function soloPick(){stopAll();const best=LS.get("kd-best2",{});app.innerHTML=`<div class="center"><div class="kick">Allein üben · 2 Minuten · ohne Wertung</div><h2 style="font-size:34px">Wähle deine Stufe</h2>
   <div class="lv">${LV.map((l,j)=>`<button data-l="${j}"><b>${l.n}</b><small>${l.d}</small><small style="color:var(--gold)">${best[j]?"Rekord: "+best[j]:"&nbsp;"}</small></button>`).join("")}</div><button class="ghost" id="bB">‹ Zurück</button></div>${FOOT}`;
   $("bB").onclick=home;app.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{const lv=+b.dataset.l;let h=null,ms=LS.get("kd-ms",MS_MC1);
-    if(lv==3&&!b.dataset.ok){const pick=()=>{app.innerHTML=`<div class="center"><div class="kick">Allein üben · Dossier</div><h2 style="font-size:30px">Welche Missionen hattest du schon?</h2>${msPick(ms,1)}<div class="row"><button class="big" id="bG">Los!</button><button class="ghost" id="bB">‹ Zurück</button></div></div>${FOOT}`;
+    if(lv==3&&!b.dataset.ok){const pick=()=>{app.innerHTML=`<div class="center"><div class="kick">Allein üben · Dossier</div><h2 style="font-size:30px">${TP(ms).pickS}</h2>${msPick(ms,1)}<div class="row"><button class="big" id="bG">Los!</button><button class="ghost" id="bB">‹ Zurück</button></div></div>${FOOT}`;
       bindMs(app,()=>ms,v=>{ms=v;LS.set("kd-ms",ms);pick()});$("bB").onclick=soloPick;$("bG").onclick=()=>{b.dataset.ok=1;b.click()}};pick();return}
     const go=()=>{h=play({seed:Math.floor(Math.random()*1e8),lv,ms,me:"Training · "+LV[lv].n,T1:now()+CD,dur:120,top:`<button class="ghost" id="bX" style="min-height:44px;padding:6px 14px">✕ Beenden</button>`,onDone:res=>{const nb=!best[lv]||res.p>best[lv];if(nb){best[lv]=res.p;LS.set("kd-best2",best)}
       setTimeout(()=>{app.innerHTML=`<div class="center"><div class="kick">Training · ${LV[lv].n}</div><div class="score">${res.p}</div><div class="sub" style="font-size:22px">Punkte</div>${nb?`<div class="badge" style="background:#2A2410;color:var(--gold);border-color:var(--gold)">★ Neuer Rekord</div>`:""}
@@ -3348,7 +3537,7 @@ function beamer(g){try{history.replaceState(null,"","#lehrer")}catch(e){}const c
       <div class="side" style="justify-content:flex-start"><div class="kick">Gesamtwertung nach ${r} ${r==1?"Runde":"Runden"}</div><table class="tbl" id="tot">${rows}</table>
       <div class="kick" style="margin-top:1vh">Nächste Runde: ${curRound(s)+1}</div>${lvPick()}<div class="bbar"><button class="big" id="bS">▶ Nächste Runde</button><button class="ghost" id="bH">Punkte von Hand</button><button class="ghost" id="bK">🧩 Knifflig</button><button class="ghost" id="bU">↻ Aktualisieren</button><button class="ghost" id="bL">Wer ist dabei?</button></div></div></div>`;
     bindLv();$("bS").onclick=()=>startRound(s);$("bH").onclick=()=>handModal(s);$("bL").onclick=()=>{view="lobby";draw()};$("bU").onclick=()=>{resDrawn=null;draw()};$("bK").onclick=()=>knModal(st(),r)}
-  function knModal(s,r){const m=document.createElement("div");m.className="modal";const ms=s.miss[r]||{};const all=Object.entries(ms).map(([i,set])=>[+i,set.size]).filter(([i,n])=>n>=2);const dq=all.filter(x=>x[0]<200).sort((a,b)=>b[1]-a[1]),cq=all.filter(x=>x[0]>=200).sort((a,b)=>b[1]-a[1]);const top=all.sort((a,b)=>(b[1]+(b[0]<200?1:0))-(a[1]+(a[0]<200?1:0))||(a[0]<200?0:1)-(b[0]<200?0:1)).slice(0,3);
+  function knModal(s,r){const m=document.createElement("div");m.className="modal";const ms=s.miss[r]||{};const all=Object.entries(ms).map(([i,set])=>[+i,set.size]).filter(([i,n])=>n>=2);const dq=all.filter(x=>x[0]<200).sort((a,b)=>b[1]-a[1]),cq=all.filter(x=>x[0]>=200).sort((a,b)=>b[1]-a[1]);const top=all.sort((a,b)=>(b[1]+(isDq(b[0])?1:0))-(a[1]+(isDq(a[0])?1:0))||(isDq(a[0])?0:1)-(isDq(b[0])?0:1)).slice(0,3);
     m.innerHTML=`<div class="card" style="width:min(980px,94vw)"><div class="kick">🧩 Das war für die Klasse knifflig · Runde ${r}</div>${top.length?top.map(([i,n])=>knRow(+i,n,s.starts[r])).join(""):`<div class="sub">Diesmal gab es keine Aufgabe, bei der mehrere Fehler machten. Stark!</div>`}<div class="row"><button class="big" id="kX">Schliessen</button></div></div>`;document.body.appendChild(m);m.querySelector("#kX").onclick=()=>m.remove()}
   function bossResults(s,r){const sr=s.starts[r],pr=s.prog[r]||{},rs=s.res[r]||{};const hit=s.joins.reduce((a,n)=>a+((rs[n]||pr[n]||{k:0}).k||0),0),hp=sr.hp||1,won=hit>=hp;
     const top=s.joins.map(n=>[n,(rs[n]||pr[n]||{k:0}).k||0]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,3);
